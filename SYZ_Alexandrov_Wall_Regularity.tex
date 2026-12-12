@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\ddc}{i\partial\bar\partial}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\MA}{\operatorname{MA}}
+\newcommand{\ve}{\varepsilon}
+\title{Regularity at Alexandrov points of logarithmic Calabi--Yau collars\\[3pt]\large Localized holomorphic sections and removal of the exponential depth loss}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 --- research note for independent verification}
+\hypersetup{pdftitle={Regularity at Alexandrov points of logarithmic Calabi-Yau collars},pdfsubject={Conditional analytic advance toward strong SYZ}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a shrinking logarithmic torus chart in a compact polarized Ricci-flat K\"ahler degeneration. We give a local regularity theorem that does not assume uniform convergence of the potential over the angular fibres, a real Monge--Amp\`ere equation across a wall, or a lower intrinsic depth bound. If the convex angular maximum of the local scalar potential converges to a function with a finite Alexandrov second-order expansion at a point, and the complex density has a smooth positive constant limit, then the metric is uniformly elliptic on a fixed smaller neighborhood of that point. The requisite global reference metric is constructed in the polarization class for projective snc model collars with vertical-divisor coordinates. The proof uses angular exponential integrability with a small tilted slope, a rational monomial of tensor degree comparable to the inverse collar radius, and a fractional reference-metric twist in a global $\bar\partial$ estimate. The twist supplies inverse-curvature control on the cutoff without paying an exponential norm penalty. A quantitative moving-collar version requires only that the angular-envelope error be $o(\rho^2)$ and $a\log(1/a)=o(\rho)$, with $a$ the angular scale. The resulting depth is at least a constant times $\rho$. The theorem is consistent with the exponential-depth counterexample in arbitrary unadapted charts: in the symmetric Fermat cancellation half-wall it implies that no point has an Alexandrov second-order expansion. Selecting appropriate affine charts and establishing the required second-order expansion on general walls remain open. This is not a new proof of the established metric SYZ theorem or a construction of global singular special Lagrangian fibrations.
+\end{abstract}
+
+\section{The local implication and its scope}
+Set $a\downarrow0$ and, for a bounded real domain $D\subset\R^n$, put
+\[
+ \calC_a(D)=D+i(\R^n/2\pi a\mathbb Z^n),\qquad z=x+iy.
+\]
+We use $d\bar\theta$ for Haar probability measure on the angular torus, so on the lift $dx\,d\bar\theta=(2\pi a)^{-n}dx\,dy$. The metric scale in a maximal degeneration is $a=(\log|t|^{-1})^{-1}$. We use the Chern-curvature convention $\Theta(h)=-\ddc\log|e|_h^2$ for a local nonvanishing holomorphic frame $e$ of a Hermitian line bundle. All harmless dimensional volume constants are incorporated in constants in inequalities.
+
+\paragraph{Standing hypotheses.}
+\begin{enumerate}[label=(H\arabic*)]
+\item $(X_a,\omega_a)$ is a compact connected Ricci-flat K\"ahler $n$-fold, with diameter bounded independently of $a$, and $L_a$ is a holomorphic line bundle with a smooth metric $h_a$ satisfying $a\Theta(h_a)=\omega_a$. Write $g_a$ for the Riemannian metric and $\mu_a$ for its volume divided by total volume.
+\item There is an embedded holomorphic chart $\calC_a(D)\hookrightarrow X_a$ and a nowhere-zero holomorphic frame $e_a$ of $L_a$ there. The scalar weight $u_a=-a\log|e_a|_{h_a}^2$ is uniformly bounded on compact real subdomains. Thus $\omega_a=\ddc u_a$ in the chart. On compact real subdomains, $\mu_a$ has a density bounded above and below by fixed positive constants relative to $dx\,d\bar\theta$.
+\item There is a smooth semipositive metric $h'_a$ on $L_a$ satisfying $|a\log(h'_a/h_a)|\le C$ on $X_a$. On each compact subcollar there are constants $c>0$, $N\ge0$, independent of $a$, such that $\Theta(h'_a)\ge c a^N\omega_{\rm flat}$, where $\omega_{\rm flat}=i\sum dz_j\wedge d\bar z_j$ in the normalized logarithmic coordinates. The ratio is the ratio of squared norms, a globally defined positive function. In Section~\ref{sec:reference} we construct such a metric for model collars; it is a reference metric, not a claimed estimate on $g_a$.
+\item The density $f_a=\det((u_a)_{i\bar j})$ converges to $\lambda>0$ locally in $C^k$ on the periodic lifts for every fixed $k$, uniformly in the angular centers. Local uniform convergence suffices for the quadratic approximation and determinant equality; local $C^\alpha$ convergence suffices for the basic ellipticity conclusion.
+\end{enumerate}
+Define the convex angular envelope and angular average by
+\[
+ S_a(x)=\max_\theta u_a(x,a\theta),\qquad A_a(x)=\int_{\T^n}u_a(x,a\theta)\,d\bar\theta.
+\]
+Work along a sequence on which $S_a\to U$ locally uniformly. Such subsequences exist by convexity and the local uniform bounds. If the angular envelope is known to converge along the whole degeneration, the assertions hold along the whole degeneration. No conclusion about subsequences with a different envelope is implicit.
+
+\begin{theorem}[Alexandrov-point regularity]\label{thm:main}
+Assume (H1)--(H4), and suppose $p\in D$ has a finite second-order expansion of $U$ in the Alexandrov sense:
+\begin{equation}\label{eq:Q}
+ U(p+x)=Q(p+x)+o(|x|^2),\quad
+ Q(p+x)=U(p)+s_0\cdot x+\tfrac12 x^THx,
+\end{equation}
+where $H$ is real symmetric. Then $H$ is positive definite, $\det H=4^n\lambda$, and $U$ is smooth near $p$. The metrics $g_a$ are uniformly comparable to the flat metric on some fixed smaller logarithmic tube about $p$; on its periodic lifts the potentials converge smoothly on compact subdomains to $U(\Re z)$. In particular there are $r_0,c>0$ such that for all sufficiently small $a$,
+\begin{equation}\label{eq:depth}
+ \inf_{q\in\calC_a(B_{r_0/4}(p))}
+ d_{g_a}(q,X_a\setminus\calC_a(B_{r_0/2}(p)))\ge c r_0.
+\end{equation}
+Here distance is ambient on the compact manifold. There is no assumed intrinsic ball contained in the chart.
+\end{theorem}
+
+\begin{theorem}[Moving scale]\label{thm:moving}
+Under the same hypotheses, let $\rho_a\to0$ satisfy
+\begin{equation}\label{eq:scale}
+ \eta_a:=\|S_a-U\|_{L^\infty(B_{2\rho_a}(p))}=o(\rho_a^2),\qquad
+ a\log(1/a)=o(\rho_a).
+\end{equation}
+Then, with $Q$ as in \eqref{eq:Q},
+\begin{equation}\label{eq:approx}
+ \sup_{\calC_a(B_{\rho_a}(p))}|u_a-Q|=o(\rho_a^2).
+\end{equation}
+Consequently, on the tube with real radius $\rho_a/2$ the metric has two-sided ellipticity independent of $a$, and the ambient depth of its concentric radius-$\rho_a/4$ core is at least $c\rho_a$. The rescaled potentials on the lifted unit balls, after subtraction of the affine part of $Q$, converge smoothly on smaller balls to the quadratic part. In particular the core has radius tending to infinity in angular-fibre units.
+\end{theorem}
+The distinction between \eqref{eq:scale} and \eqref{eq:approx} is the new input. The former concerns a convex function on a real ball; the latter is a uniform estimate over \emph{all} angular variables, including points of exponentially small measure. Neither prior ellipticity nor prior uniform angular convergence appears in the assumptions. The proof is given in Sections~\ref{sec:integrability}--\ref{sec:elliptic}. In the usual choice $a=(\log |t|^{-1})^{-1}$, the small reference-metric twist is of size $a$. We do not assert that an arbitrary toroidal chart has the expansion \eqref{eq:Q} at any prescribed point of a wall.
+
+\section{A reference metric from vertical-divisor coordinates}\label{sec:reference}
+The reference construction is included to avoid assuming inverse-metric control on the cutoff shell. The ingredients are classical projective geometry and convex functions of logarithmic norms; comparison metrics on maximal cells also occur in Li--Tosatti \cite{LiTosatti} and Li \cite{LiHybrid}. The point here is to make the construction valid on an entire given common collar, under the following model hypotheses.
+
+\begin{proposition}[Logarithmic reference metric]\label{prop:reference}
+Suppose a polarized meromorphic degeneration extends to a smooth projective analytic model $\mathfrak X\to\Delta$ with simple normal crossings central divisor, and $L_t$ extends to a line bundle $\mathcal L$ on this model (a fixed tensor power is allowed). Let $h_0$ be a smooth reference metric on $\mathcal L$ near the compact central fibre. Assume $|a\log(h_t/h_0)|\le C$ on $X_t$ for the Ricci-flat metric on $L_t$, with $a=(\log|t|^{-1})^{-1}$. Suppose the logarithmic chart is obtained near a compact model stratum from meromorphic functions $q_1,\ldots,q_n$ with normalized logarithms $z_j=a\log q_j$ (either sign convention). Assume their divisors on that neighborhood are restrictions of Cartier divisors $E_j$ supported on the central fibre, and the chart over each compact real subcollar lies in a fixed smaller such neighborhood. Then the reference metric in (H3) exists, in fact with $\Theta(h'_t)\ge c a^{-1}\omega_{\rm flat}$ on each such subcollar.
+\end{proposition}
+\begin{proof}
+First produce a semipositive metric $h^b_t$ on $L_t$ with curvature dominating a fixed smooth relatively K\"ahler model form. Let $\mathcal A$ be a relatively ample line bundle on $\mathfrak X$, and equip it with a smooth metric of curvature $\omega_A$ positive on the fibres, and positive on an ambient neighborhood after adding a base form. Since $L$ is ample on the generic fibre, for some fixed large $M$ the bundle $\mathcal B=\mathcal L^M\otimes\mathcal A^{-1}$ is ample there. Choose a positive integer $d$ for which $\mathcal B^d$ has a basis of sections generating it on the generic fibre over the convergent meromorphic field. After multiplication by powers of $t$, these are holomorphic sections of $\mathcal B^d$ on a neighborhood of the central fibre. They have no common zero on sufficiently small nonzero fibres. This follows by properness of the base locus; alternatively one can use the direct image of $\mathcal B^d$ and generic relative generation. This step uses the meromorphic projective model, not just a formal or arbitrary local analytic family.
+
+The sections define a smooth semipositive Fubini--Study metric $h_B$ on $\mathcal B^d|_{X_t}$. Relative to a smooth metric on $\mathcal B^d$, the sum of their squared norms is bounded above, and bounded below by $c|t|^{2K}$ for some fixed $K$. Indeed, their base ideal is supported on the central fibre after shrinking, so a power of $t$ belongs locally to that ideal. Compactness gives a finite cover and a uniform exponent; the local coefficient functions expressing the power of $t$ are uniformly bounded on smaller neighborhoods. Cauchy--Schwarz then gives the lower bound. It follows that
+\[
+ h^b_t=(h_A^{\otimes d}h_B)^{1/(Md)}
+\]
+is a well-defined smooth Hermitian metric on $L_t$ with $\Theta(h^b_t)\ge M^{-1}\omega_A$ on fibres and $|a\log(h^b_t/h_0)|\le C$. The root notation uses the canonical identification $\mathcal A^d\otimes\mathcal B^d=\mathcal L^{Md}$.
+
+Next let $\sigma_j$ be the canonical meromorphic section of $\mathcal O(E_j)$ and $k_j$ a smooth metric on that bundle. On the coordinate neighborhood $\sigma_j/q_j$ is a nonvanishing holomorphic frame. Choose $k_j$ with this frame of squared norm one on the smaller neighborhood (extend a smooth metric by a cutoff on its log weight). Then
+\[
+ R_{j,t}=\log|\sigma_j|_{k_j}^2
+\]
+is a smooth globally defined function on each nonzero fibre, and $R_{j,t}=\log|q_j|^2$ on the collar. In a central snc chart, $t$ is a unit times a monomial with positive multiplicities and $\sigma_j$ is a unit times a monomial with signed exponents. Restricting to bounded coordinate neighborhoods gives $|R_{j,t}|\le C/a$ uniformly by compactness. Also $\ddc R_{j,t}=-\Theta(k_j)$ off the central divisor, with $|\Theta(k_j)|\le C\omega_A$ on fibres.
+
+Take the smooth convex function $F(s)=\sqrt{1+s^2}$. Its first derivative is bounded and $F''$ has a positive lower bound on each bounded interval. Set
+\[
+ \Psi_t=\sum_j a^{-1}F(aR_{j,t}),\qquad h'_t=h^b_t e^{-\epsilon_0\Psi_t},
+\]
+where $\epsilon_0>0$ is a sufficiently small fixed constant. The formula
+\[
+ \ddc\Psi_t=\sum_j\bigl(F'(aR_{j,t})\ddc R_{j,t}
+       +aF''(aR_{j,t})i\partial R_{j,t}\wedge\bar\partial R_{j,t}\bigr)
+\]
+shows $\Theta(h'_t)\ge(2M)^{-1}\omega_A$ plus the nonnegative derivative-square terms, with coefficient $\epsilon_0$. On the collar $\partial R_{j,t}=\pm a^{-1}dz_j$, so these terms dominate $ca^{-1}\omega_{\rm flat}$. Finally $|a\Psi_t|\le C$, hence the desired global ratio bound follows from the assumed ratio to $h_0$ and the bound for $h^b_t$. No estimate of $\omega_t$ from below was used.
+\end{proof}
+\begin{remark}[Applicability and limitation]
+The usual uniform rescaled Ricci-flat potential bound in a polarized maximal degeneration is Li's estimate \cite[Lemma~4.1]{LiHybrid}. When passing to another projective model and a line bundle extension, the ratio of smooth reference weights on the generic fibres changes by logarithms of meromorphic model frames, of size $O(1/a)$; this is sufficient for the hypothesis above. In the common rational-stratum charts considered in the preceding wall-collar note, the coordinates $s,w_j$ are divisorial functions: their local divisors are combinations of the through-curve and two endpoint components. The preceding construction therefore applies to such charts on a projective snc model whenever the stated extension and potential hypotheses hold. In a chart without a meromorphic divisor description, (H3) must instead be verified separately. The proposition does not construct a preferred metric-adapted affine structure. The non-Archimedean local toroidal description in Nicaise--Xu--Yu \cite{NXY} and the adapted retractions of Pille-Schneider \cite{Pille} should not be confused with a uniform estimate for the Ricci-flat metric.
+\end{remark}
+
+\section{Small tilted slopes and angular integrability}\label{sec:integrability}
+We need a version of the angular concentration estimate in which the coefficient in the exponential is fixed at one for a suitably tilted and multiplied potential. The scale is measured in the real logarithmic coordinates, not the metric $g_a$.
+\begin{lemma}[Small-slope exponential moment]\label{lem:small}
+There is $L_*>0$ depending only on $n$ with the following property. Let $v$ be a smooth plurisubharmonic function on $\calC_a(B_{2R}(q))$, $V(x)=\max_\theta v(x,a\theta)$, and assume $\Lip(V|_{B_{3R/2}(q)})\le L_*$. If $a/R$ is sufficiently small depending only on $n$, then
+\begin{equation}\label{eq:exp}
+ \int_{\calC_a(B_R(q))}\exp((V-v)/a)\,dx\,d\bar\theta\le C R^n.
+\end{equation}
+The constant is dimensional. With a uniform upper density bound the same assertion holds for $d\mu_a$.
+\end{lemma}
+\begin{proof}
+The maximum is continuous and plurisubharmonic: at a center choose a maximizing angular translate, apply the submean inequality to it on a complex line, and dominate the values on the circle by the maximum. It is independent of imaginary variables, hence convex as a real function. At a point $x$ in $B_R(q)$ choose a maximizing angle $y_0$. On the lifted complex ball $B_{R_*}^{2n}$ of fixed large dimensional radius $R_*$, consider
+\[
+ w(\zeta)=a^{-1}(v(x+iy_0+a\zeta)-V(x)).
+\]
+For small enough $a/R$ the ball lies in the domain with the Lipschitz bound. Thus $w(0)=0$ and $w\le L_*R_*$. On any complex line through zero restrict to the disc of radius $R_*$. Jensen's formula, applied at zero and integrated on a larger circle than the disc of radius $3R_*/4$, bounds the Riesz mass $m$ on the latter disc by $C_nL_*$. Write $w=h-\int G\,d\nu$ on that disc, where $G$ is the positive Green function and $h$ is harmonic. Since $h$ has the boundary values of $w$, $h\le L_*R_*$; at zero $h(0)\ge w(0)=0$. Harnack applied to $L_*R_*-h$ gives a uniform lower bound for $h$ on the disc of radius $R_*/2$. The Green kernel there is bounded above by $\log(C_n/|\zeta-\eta|)$ (increase $C_n$ to exceed the diameter). Choose $L_*$ so small that $m\le1$. By Jensen for $\nu/m$, for $m>0$,
+\[
+ e^{-w(\zeta)}\le C_n\int(C_n/|\zeta-\eta|)^m\,d\nu(\eta)/m.
+\]
+Its planar integral over the half disc is uniformly bounded by integrability of the inverse distance; when $m=0$ use the harmonic bound. Integrating these estimates over complex lines through zero using polar coordinates (the extra radial factor is bounded on the fixed ball) gives a uniform integral of $e^{-w}$ on the complex half ball. Choose $R_*$ large enough to contain $B_1^n\times[-\pi,\pi]^n$ in the half ball. On the corresponding original product, $(V-v)/a\le L_*-w$. The product integral is therefore at most $C_na^n$ in $dx\,d\bar\theta$. A mesh of $O((R/a)^n)$ real balls of radius $a$ covers $B_R(q)$, proving \eqref{eq:exp}.
+\end{proof}
+The same submean proof with no smallness restriction gives $0\le S_a-A_a\le Ca$ on compact subdomains for uniformly bounded $u_a$. For clarity, the Lipschitz bounds of the convex envelopes and averages follow from uniform local bounds; integrate the nonnegative deficit over a lifted ball of radius $R_*a$ centered at a maximizing angle, and use the submean inequality and $S_a(\Re z)\le S_a(x)+C R_*a$. The integral on $B_a^n(x)$ times one full angular period is at most $C a^{n+1}$ in normalized angular coordinates. The Lipschitz bound of $S_a-A_a$ turns this average bound into a pointwise bound. Consequently $A_a\to U$ along the same sequence. From concavity of the determinant's $n$th root,
+\begin{equation}\label{eq:avgdet}
+ D^2A_a=4\int ((u_a)_{i\bar j})\,d\bar\theta,\qquad
+ \det D^2A_a\ge 4^n\inf f_a.
+\end{equation}
+All terms involving imaginary differentiation integrate to zero. In particular $H$ in \eqref{eq:Q} is nonnegative by convexity and $\det H\ge4^n\lambda$: compare $A_a$ with $Q+2\epsilon|x-p|^2$ on a small fixed real ball where the Taylor error of $U$ is less than $\epsilon$ times the square of the radius. For small $a$ their difference has an interior maximum, so $D^2 A_a\le H+4\epsilon I$ there. Use \eqref{eq:avgdet} and then let $\epsilon\downarrow0$. Thus $H$ is positive definite, without an assumed real MA equality.
+
+\section{Global estimates and a local monomial extension}\label{sec:peak}
+Two global estimates will be used. For a holomorphic section $s$ of $L_a^m$ with its actual metric $h_a^m$, the Bochner formula gives $\Delta_{g_a}|s|^2\ge-C(m/a)|s|^2$ (Laplacian with subharmonic sign). The Ricci-nonnegative mean-value estimate on a ball of radius $c\sqrt{a/m}$ and Bishop--Gromov comparison with the bounded diameter yield
+\begin{equation}\label{eq:bochner}
+ \|s\|_{\infty,h_a^m}^2\le C(1+m/a)^n\int_{X_a}|s|_{h_a^m}^2\,d\mu_a .
+\end{equation}
+In particular this is polynomial in $m/a$, with no assumed noncollapsing volume of the unnormalized metric. The argument is the usual holomorphic-section estimate in Donaldson--Sun \cite[Proposition~2.1]{DS}, using Ricci-lower-bound mean-value estimates \cite{LiSchoen}, with the mean value taken in normalized volume: for $r\le1$, $\mu_a(B_{g_a}(p,r))\ge c r^{2n}$. The ball is taken in the entire compact manifold, not required to stay in a logarithmic chart.
+
+For the $\bar\partial$ estimate, use instead the smooth Hermitian metric
+\begin{equation}\label{eq:twist}
+ h_{a,m}^{\sharp}=h_a^m(h'_a/h_a)^a
+\end{equation}
+on $L_a^m$. This makes sense for noninteger $a$ because the ratio is a global scalar function. For $0<a<1/2$ and $m\ge1$,
+\[
+ e^{-C}h_a^m\le h_{a,m}^{\sharp}\le e^C h_a^m,
+ \qquad \Theta(h_{a,m}^{\sharp})=(m-a)\Theta(h_a)+a\Theta(h'_a)>0.
+\]
+On the collar the curvature is at least $c a^{N+1}\omega_{\rm flat}$ by (H3). For a $\bar\partial$-closed $L_a^m$-valued $(0,1)$-form $F_1$ supported in a compact subcollar, the Kodaira--Nakano/H\"ormander estimate on the compact manifold gives a solution $\bar\partial\tau=F_1$ and
+\begin{equation}\label{eq:horm}
+ \int |\tau|_{h_a^m}^2d\mu_a
+ \le C a^{-N-1}\int_{\rm supp F_1}|F_1|_{\rm flat,h_a^m}^2d\mu_a.
+\end{equation}
+Indeed identify $(0,1)$-forms with $(n,1)$-forms valued in $L_a^m\otimes K_{X_a}^{-1}$, using the canonical metric on $K_{X_a}$ induced by $g_a$. The latter has zero curvature because $g_a$ is Ricci-flat. The curvature inverse in the standard estimate on $(n,1)$-forms is, on the $(0,1)$ covector coefficients, precisely the inverse Hermitian curvature matrix, regardless of the metric used to express its eigenvalues. The flat lower bound therefore gives the factor $ca^{N+1}$ in the denominator, and the global norm equivalence in \eqref{eq:twist} gives only a fixed multiplier. Normalizing volume on both sides does not change the estimate. Existence and smoothness follow from strict curvature positivity and the elliptic $\bar\partial$ solution. This is the weighted version of the standard positive-bundle estimate (cf. \cite[Section~2.2]{DS}). In contrast to using a fixed nonzero fraction of a background metric, the fractional coefficient $a$ prevents an $e^{C/a}$ loss when returning to the actual norm.
+
+\begin{lemma}[Localized monomial estimate]\label{lem:peak}
+Fix a real ball $B_{2R}(q)$ in a fixed compact subdomain of $D$, an integer $m\ge1$, $k\in\mathbb Z^n$, and write
+\[
+ V=mU-2k\cdot x,\qquad V_a=mS_a-2k\cdot x,\qquad b=\min_{\overline{B_R(q)}}V,\qquad
+ \eta=\|S_a-U\|_{L^\infty(B_{2R}(q))}.
+\]
+Suppose $\Lip(V_a|_{B_{3R/2}(q)})\le L_*$ and for some $\gamma>0$,
+\begin{equation}\label{eq:peakgap}
+ V-b\ge\gamma\text{ on }B_{3R/4}(q)\setminus B_{R/2}(q),\qquad V(q)-b\le\gamma/4.
+\end{equation}
+Assume $a/R\to0$, $m\eta=o(\gamma)$, and
+\begin{equation}\label{eq:cutcondition}
+ a(1+|\log a|+|\log R|+\log(1+m))=o(\gamma)
+\end{equation}
+along the parameters considered. Then uniformly over the angular fibre at $q$,
+\begin{equation}\label{eq:peaklower}
+ u_a(q,y)\ge U(q)-\frac{V(q)-b}{m}-\eta-
+ \frac{C a}{m}\bigl(1+|\log a|+|\log R|+\log(1+m)\bigr).
+\end{equation}
+Constants are uniform for the fixed compact subcollar and $L_*$; $R,m,k,q$ may depend on $a$. The small-o assumptions may be replaced by sufficiently strong explicit inequalities in the proof.
+\end{lemma}
+\begin{proof}
+In the local frame consider the nowhere-zero holomorphic monomial
+\[
+ \sigma=e_a^{\otimes m}\exp(k\cdot z/a+b/(2a)).
+\]
+It descends to the angular quotient precisely because $k\in\mathbb Z^n$. Its squared norm is
+\[
+ |\sigma|^2=\exp(-(m u_a-2k\cdot x-b)/a)
+ =\exp(-(V_a-b)/a)\exp(m(S_a-u_a)/a).
+\]
+The small-slope lemma applied to $v=m u_a-2k\cdot x$ controls the integral of the last factor. Take a smooth real cutoff $\chi$ supported in $B_{3R/4}(q)$ and equal to one on $B_{R/2}(q)$, with flat derivative at most $C/R$. Extend $\chi\sigma$ by zero to $X_a$; its support is compactly contained in the chart. Using $V_a\ge b-m\eta$ there and \eqref{eq:peakgap} on the derivative support, the estimates are
+\[
+ \int |\chi\sigma|^2d\mu_a\le C e^{m\eta/a},\qquad
+ \int |\bar\partial(\chi\sigma)|^2_{\rm flat,h_a^m}d\mu_a\le C R^{-2}e^{-(\gamma-m\eta)/a}.
+\]
+We have bounded $R^n$ by a fixed constant. All cutoffs are in the coordinate metric; no upper bound for their derivatives in $g_a$ is needed. Apply \eqref{eq:horm} to get $\tau$ with
+\begin{equation}\label{eq:taubound}
+ \|\tau\|^2_{2,h_a^m}\le C a^{-N-1}R^{-2} e^{-(\gamma-m\eta)/a}.
+\end{equation}
+Then $s=\chi\sigma-\tau$ is a global holomorphic section of $L_a^m$.
+
+It is important to estimate the error pointwise \emph{before} using the global estimate on $s$. At any point above $q$, take a lifted Euclidean complex ball of radius $c_0a$ for a fixed $0<c_0<1$; it injects into the angular quotient and lies inside $\chi=1$ when $a/R$ is small. On this ball $\tau/\sigma$ is holomorphic, and $V_a(x)-b\le\gamma/4+m\eta+C a$ by the Lipschitz bound. Since $u_a\le S_a$,
+\[
+ |\sigma|^2\ge\exp(-\gamma/(4a)-m\eta/a-C).
+\]
+The density lower bound in (H2) is relative to normalized angular measure, so on this Euclidean ball $d\mu_a\ge c a^{-n}dx\,dy$. Euclidean submean for the holomorphic quotient gives at the center
+\[
+ |\tau/\sigma|^2\le C a^{-n}e^{\gamma/(4a)+m\eta/a}\|\tau\|_{2,h_a^m}^2
+ \le C a^{-n-N-1}R^{-2}e^{-(3\gamma/4-2m\eta)/a}.
+\]
+This tends to zero by the hypotheses, uniformly in the angle. Thus $|s|\ge|\sigma|/2$ above $q$ for small $a$. The use of Euclidean submean is justified by the known holomorphic chart and the volume-density bound, not by intrinsic metric depth.
+
+The triangle inequality and \eqref{eq:taubound} give $\|s\|^2_{2,h_a^m}\le C e^{m\eta/a}$ for small $a$. Apply \eqref{eq:bochner}, compare at the point with $|\sigma|/2$, and take logarithms. This gives
+\[
+ m u_a(q,y)-2k\cdot q-b\ge -m\eta-Ca(1+|\log a|+\log(1+m)).
+\]
+The asserted (slightly weaker) expression \eqref{eq:peaklower} follows. In particular no global estimate on a nonholomorphic section has been substituted for the holomorphic estimate \eqref{eq:bochner}.
+\end{proof}
+
+\section{A uniform family of tilted monomials}\label{sec:multiscale}
+We now apply Lemma~\ref{lem:peak} at \emph{every} real center in a ball near $p$. Taking just a single rational tangent plane at $p$ would not suffice to get a quadratic approximation on the entire ball. The uniform choice below also avoids a Diophantine loss from unbounded denominators.
+
+\begin{lemma}[Bounded-range rational approximation]\label{lem:lattice}
+For any $\beta>0$ there is an integer $J=J(n,\beta)$ such that for every vector $s\in\R^n$ and integer $M\ge1$, there are integers $j\in[1,J]$ and $k\in\mathbb Z^n$ with
+\[
+ m=jM,\qquad |ms-2k|\le\beta.
+\]
+\end{lemma}
+\begin{proof}
+Partition the torus $\R^n/2\mathbb Z^n$ into finitely many boxes of Euclidean diameter at most $\beta$. Among $0,Ms,2Ms,\ldots,JMs$ modulo $2\mathbb Z^n$, two lie in one box if $J$ is the number of boxes. Subtract the two vectors. This gives the result with $J$ independent of $M$ and $s$.
+\end{proof}
+
+\begin{proposition}[Quadratic approximation from envelope data]\label{prop:quad}
+Assume (H1)--(H3), $S_a\to U$ locally uniformly, and the positive-Hessian expansion \eqref{eq:Q}. Then for every $\epsilon>0$, for all sufficiently small fixed $r>0$,
+\begin{equation}\label{eq:fixed}
+ \limsup_{a\to0}r^{-2}\|u_a-Q\|_{L^\infty(\calC_a(B_r(p)))}\le\epsilon.
+\end{equation}
+For varying $r=\rho_a$ satisfying \eqref{eq:scale} the corresponding quotient converges to zero. No real or complex MA regularity estimate is used in the proof.
+\end{proposition}
+\begin{proof}
+Translate $p$ to zero for the estimates. Let $0<h\le K$ be lower and upper eigenvalue bounds of $H$. Fix $\epsilon>0$. The constants will be selected in the following order. First choose $\ell>0$ small in terms of $K$ and $L_*$ so that $8K\ell<L_*/8$. Then choose $\beta>0$ with $\beta< h\ell/128$ and $8\beta<L_*/8$, and let $J$ be given by Lemma~\ref{lem:lattice}. Choose a large fixed $C_0\ge\max(4\ell,1)$ with $\beta^2/(2hC_0^2)<\epsilon/4$. Given $0<r<1$, put $M=\lceil C_0/r\rceil$. For each center $q\in B_r(0)$, apply Lemma~\ref{lem:lattice} to $s=\nabla Q(q)$. Set
+\[
+ M\le m\le JM,\qquad |m\nabla Q(q)-2k|\le\beta,\qquad R=\ell/m.
+\]
+Then $B_{2R}(q)\subset B_{2r}(0)$ and
+\begin{equation}\label{eq:mrange}
+ C_0/r\le m\le 2JC_0/r,\qquad \ell r/(2JC_0)\le R\le\ell r/C_0.
+\end{equation}
+All choices other than the real center and $m,k,R$ are fixed before $r,a$ vary.
+
+Write $V_Q=mQ-2k\cdot x$ and $V=mU-2k\cdot x$. On $B_{2r}(0)$ put $\delta(r)=r^{-2}\sup|U-Q|$, which tends to zero by the expansion. Choose $r$ small so $\delta(r)\le\kappa$, with $\kappa>0$ to be chosen arbitrarily small depending on the preceding constants and $\epsilon$. For $|v|\le2R$ we have exactly
+\[
+ V_Q(q+v)-V_Q(q)=(m\nabla Q(q)-2k)\cdot v+\tfrac m2 v^THv.
+\]
+In particular $V_Q(q+v)-V_Q(q)\ge-\beta^2/(2mh)$ for all $v$, and on $R/2\le|v|\le3R/4$ it is at least $h m R^2/8-\beta R\ge h\ell^2/(16m)$. Put $\gamma=h\ell^2/(32m)$ and $b=\min_{\overline{B_R(q)}}V$. The discrepancy between $V$ and $V_Q$ on $B_{2R}(q)$ is at most $m\kappa r^2$. By \eqref{eq:mrange}, decreasing $\kappa$ once ensures $2m\kappa r^2\le\gamma/16$ for all these choices. Thus
+\[
+ V-b\ge\gamma\text{ on the cutoff annulus},\qquad
+ 0\le V(q)-b\le\frac{\beta^2}{2mh}+2m\kappa r^2\le\gamma/4.
+\]
+The last inequality uses the chosen small $\beta$.
+
+For the Lipschitz condition, the oscillation of $V_a=mS_a-2k\cdot x$ on $B_{2R}(q)$ is at most
+\[
+ 4\beta R+4K m R^2+2m(\kappa r^2+\eta),
+ \qquad \eta=\|S_a-U\|_{L^\infty(B_{2r}(0))}.
+\]
+Since $V_a$ is convex, its Lipschitz constant on $B_{3R/2}(q)$ is bounded by this oscillation divided by $R/2$, by restricting to line segments through points at distance at least $R/2$ from the boundary. Thus it is at most
+\[
+ 8\beta+8K\ell+4m(\kappa r^2+\eta)/R.
+\]
+By \eqref{eq:mrange}, the last term is at most $4(2JC_0)^2(\kappa+\eta/r^2)/\ell$. Choose $\kappa$ sufficiently small and take $a$ so small that $\eta/r^2$ is sufficiently small. This establishes the small-slope hypothesis uniformly in $q$.
+
+For fixed $r$, $\eta/r^2\to0$ as $a\to0$. For moving $r$ this is an assumption. In either case, by \eqref{eq:mrange}, $m\eta/\gamma=O(\eta/r^2)\to0$, $\gamma\asymp r$, and $R\asymp r$. The remaining cutoff conditions in Lemma~\ref{lem:peak} follow from $a\log(1/a)=o(r)$; indeed $m\asymp1/r$, and $|\log r|\le C+|\log a|$ when $r/a\to\infty$. All constants in these comparisons can depend on the fixed $\epsilon$ but not on $q,r,a$. Applying \eqref{eq:peaklower} above every $q$ yields
+\[
+ u_a(q,y)\ge U(q)-\frac{\beta^2}{2hm^2}-2\kappa r^2-\eta-C_\epsilon a r(1+|\log a|).
+\]
+Since $u_a\le S_a$, comparison with $Q$ gives
+\begin{equation}\label{eq:finalapprox}
+ \|u_a-Q\|_{L^\infty(\calC_a(B_r(0)))}
+ \le \left(\frac{\beta^2}{2h C_0^2}+3\kappa\right)r^2+\eta+C_\epsilon a r(1+|\log a|).
+\end{equation}
+Choose $\kappa$ still smaller so the parenthetical coefficient is at most $\epsilon/2$. This proves \eqref{eq:fixed}. In the moving case divide by $r^2$ and use the two scale assumptions; since $\epsilon$ was arbitrary, the quotient tends to zero. Notice that this proof requires no uniformity of the potential in angular variables to start with. The small-slope integral controls the possible high peaks of the local section on the annulus, and the reference twist allows that integral to be used for the $\bar\partial$ error without an uncontrolled inverse Hessian.
+\end{proof}
+
+\section{The interior estimate and ambient depth}\label{sec:elliptic}
+We finish the proofs of Theorems~\ref{thm:main} and \ref{thm:moving}. Positivity of $H$ follows from \eqref{eq:avgdet} as proved in Section~\ref{sec:integrability}. By Proposition~\ref{prop:quad}, along a diagonal sequence of shrinking radii and small parameters the rescaled lifted potentials, with the affine part of $Q$ subtracted, converge uniformly on the unit complex ball to
+\[
+ P(\zeta)=\tfrac12(\Re\zeta)^T H(\Re\zeta).
+\]
+The determinant equation has limiting density $\lambda$. The complex Hessian of $P$ is $H/4$. For completeness the determinant equality follows without invoking any compactness of derivatives: compare the rescaled potentials with $P\pm\delta|\zeta|^2$ on a fixed smaller complex ball. Uniform convergence guarantees an interior maximum for the difference from the plus sign and an interior minimum for the difference from the minus sign. Hessian comparison at these points gives $\det(H/4-\delta I)\le\lambda\le\det(H/4+\delta I)$ when $\delta$ is sufficiently small. Let $\delta\downarrow0$ to obtain $\det H=4^n\lambda$.
+
+Savin's small-perturbation interior theorem \cite{Savin} for the complex Monge--Amp\`ere equation, in the form used in Li \cite[Theorem~2.8]{LiMetric}, applies to a solution uniformly close to $P$ with positive complex Hessian and determinant $\lambda$, and density sufficiently close to $\lambda$ in $C^\alpha$ on the unit ball. The theorem gives a uniform interior $C^{2,\alpha}$ estimate; the positive lower determinant then gives a uniform lower Hessian bound. The version with higher smooth density bounds gives higher estimates by elliptic regularity. A constant normalization of the determinant (or scaling the potential by $\lambda^{-1/n}$) reduces to the version with density one. The estimates are on genuine Euclidean complex balls in the periodic lift, not on shrinking quotient balls.
+
+For Theorem~\ref{thm:main}, choose $\epsilon$ below the small-perturbation threshold and then choose a fixed real radius $r_0$ by Proposition~\ref{prop:quad}. On the lifted ball of radius $r_0$ centered above $p$ at \emph{any} angle the rescaled potential has the requisite uniform closeness, since the estimate holds on the full real tube of radius $r_0$. The density hypotheses give the small-perturbation assumption for all sufficiently small $a$. Applying the interior estimate uniformly in the angular centers gives two-sided bounds for $g_a$ on the real tube of radius $r_0/2$ (and, if necessary, decrease $r_0$ or use the estimate on a slightly larger ball). With higher density bounds the same argument on smaller compact subdomains gives higher derivatives. On each fixed periodic lift, any locally smooth subsequential limit is independent of imaginary variables, since their periods tend to zero and the gradients are bounded. Its real restriction must be $U$ by convergence of the envelopes. Thus $U$ is smooth in a neighborhood and the actual potentials converge smoothly there. The real equation holds there by the Hessian identity. This also shows that the set of finite Alexandrov second-order expansion points of $U$ is precisely its open smooth positive-Hessian locus under the standing hypotheses. We have not claimed that the complement has Hausdorff codimension two.
+
+For Theorem~\ref{thm:moving}, Proposition~\ref{prop:quad} gives \eqref{eq:approx}; rescale by $\rho_a$ in coordinates and $\rho_a^{-2}$ in potential. The density convergence on the fixed chart implies the required $C^k$ convergence after rescaling, and the same interior estimate gives the uniform bounds on the real tube of radius $\rho_a/2$. Since the approximation error tends to zero in these rescaled coordinates, uniqueness of the smooth limit gives the asserted rescaled smooth convergence on smaller balls. In either case the depth bound follows by first exit: any path from a point with $|x-p|<r/4$ to the complement of the radius-$r/2$ tube must cross its real boundary while still in the tube. On this initial segment the metric is bounded below by a constant times the flat metric, so its length is at least $c r$ by integrating the real-coordinate displacement. Taking the infimum over paths proves the ambient distance estimate, irrespective of what shortcuts may be available outside the tube. This proves both theorems.
+
+\begin{corollary}[An explicit scale from the convex envelope]\label{cor:scale}
+Let $e_a=\|S_a-U\|_{L^\infty(K)}$ for a fixed compact real neighborhood $K$ of an Alexandrov point. The choice
+\[
+ \rho_a=(e_a+a\log(1/a))^{1/4}
+\]
+for sufficiently small $a$ satisfies \eqref{eq:scale}. In particular $\rho_a/a\to\infty$ and the depth is at least $c\rho_a$ in the original rescaled metric.
+\end{corollary}
+\begin{proof}
+Eventually $B_{2\rho_a}(p)\subset K$. The ratio $e_a/\rho_a^2$ is at most $(e_a+a\log(1/a))^{1/2}$, and $a\log(1/a)/\rho_a$ is at most $(e_a+a\log(1/a))^{3/4}$. Both tend to zero. Apply Theorem~\ref{thm:moving}.
+\end{proof}
+
+\section{Consistency with unadapted walls and the remaining strong problem}
+The previous internal depth-obstruction manuscript considered the Fermat degeneration
+\[
+ \prod_{j=0}^{n+1}Z_j+t\sum_{j=0}^{n+1}Z_j^{n+2}=0
+\]
+with its polarized Ricci-flat metric. Its exponential-depth obstruction was derived from cancellation in two charts and an intrinsic mean-value inequality, rather than by asserting a universal lower metric estimate. We rechecked the following ingredients: the exact small-root holomorphic charts, the bounded scalar weight in a common projective frame, the residue density with exponentially small angular variation, the bounded diameter, and the cancellation points. The relevant known inputs are Li's Fermat potential bounds \cite{LiFermat}, Li--Tosatti's diameter estimate \cite{LiTosatti}, and the small-resolution models and comparison results of Pille-Schneider \cite{Pille}. The new theorem does not invalidate that obstruction. It yields the following additional precise description of its possible regular points.
+
+\begin{corollary}[No Alexandrov points in the symmetric cancellation half-wall]\label{cor:cancel}
+Along $t\downarrow0$ on the positive real axis, put $d=n+2$, $\delta=1/(100d)$, and take the first logarithmic chart with real coordinates $(u,b_1,\ldots,b_{n-2},v)$, where $u=-a\log|x|$, $b_j=-a\log|w_j|$, $v=-a\log|z|$, and $B=\sum b_j$. Its domain is
+\[
+ D=(1/5,4/5)\times(1/(16n),1/(8n))^{n-2}\times(-\delta,\delta),
+\]
+with the empty product convention for $n=2$. At every point of $D\cap\{v=0,\ 2u+B>1\}$, no subsequential angular-envelope limit has a finite Alexandrov second-order expansion.
+\end{corollary}
+\begin{proof}
+Here is the exact overlap argument, repeated to isolate what is new. Put $d=n+2$; in an affine projective patch the equation is
+\[
+ xy z\prod_j w_j+t(x^d+y^d+z^d+\textstyle\sum_jw_j^d+1)=0.
+\]
+The first chart solves for the unique small root $y$ as a holomorphic function of $(x,w,z)$ and the other solves for $x$. On $D$, $B<1/8$ and $1-u-B-v>3/40-\delta$. Writing $W=\prod_jw_j$ and $F=x^d+y^d+z^d+\sum_jw_j^d+1$, we have
+\[
+ \left|\frac{t}{xzW}(x^d+z^d+\textstyle\sum_j w_j^d+1)\right|\le Ct^{1/16}.
+\]
+Rouch\'e on $|y|=t^{1/32}$ gives the unique simple small root, and the equation gives $|y|\le Ct^{1/16}$. These estimates are uniform over all angles. Uniqueness and the implicit function theorem give an embedded holomorphic tube, with normalized logarithms of the independent variables and angular periods $2\pi a$. The exchanged chart is identical with $x,y$ interchanged.
+
+For the reference-metric hypothesis, use the projective small resolution obtained by blowing up the central components in an order with $x,w_j$ before $y$ as in \cite{Pille}. Over $z\ne0,\infty$ the successive divisibility charts have equations $t=xWr_0$ and $yz=-r_0F$. In a neighborhood of the strict transform of $C=\{x=y=w_j=0\}$, the derivative in $y$ is $z\ne0$, including at cancellation roots. Thus $x,w_j,r_0,z$ give smooth coordinates there. At the endpoint $z=0$, $F$ is a unit near $C$ and $q=-y/F$ gives $t=xWzq$; on the overlap $q=r_0/z$. At infinity put $z'=1/z$, $x'=x/z$, $w'_j=w_j/z$, and $q'=z^{n+1}q$, so $t=x'(\prod w'_j)z'q'$. These charts give a reduced snc neighborhood of the rational stratum. The divisors of $x,w_j,z$ are combinations of the distinct through-curve and endpoint central components: at infinity $x=x'/z'$ and $w_j=w'_j/z'$, while $z=1/z'$. They therefore extend as vertical Cartier divisors on the smooth projective resolution. The entire tube lies in this neighborhood for small $t$: the normal exponents at zero are $u,b_j,1-u-B-v$, and those at infinity are $u-v,b_j-v,1-u-B+nv$, all uniformly positive on $D$. The same holds on the exchanged resolution. The generic hyperplane line bundle extends by pullback. Its reference metric is the pullback of the Fubini--Study metric, which is smooth (not required to have positive curvature on the resolution). The global bound of Li \cite{LiFermat} for the rescaled Ricci-flat potential gives the needed bounded log ratio in Proposition~\ref{prop:reference}. Hence (H3) holds on each tube, without assuming lower bounds for the Ricci-flat metric.
+
+The projective affine frame is common to both charts. Its scalar weight is $u_a=\varphi_t+a\log(1+|x|^2+|y|^2+|z|^2+\sum_j|w_j|^2)$ where $\varphi_t$ is the uniformly bounded normalized global rescaled potential. Exchange of $x,y$ preserves this weight by uniqueness. Up to a fixed sign the residue volume form on the first tube is
+\[
+ \Omega_t=\left(1+\frac{dt y^{d-1}}{xzW}\right)^{-1}
+       d\log x\wedge\bigwedge_jd\log w_j\wedge d\log z.
+\]
+Here $d$ in the numerator is the integer degree. The factor tends to one at a fixed positive power of $t$, uniformly on the full tube by the small-root bound. Cauchy estimates on the periodic lifts on slightly smaller real domains give the same convergence for all fixed derivative orders. The volume asymptotics in \cite{LiFermat}, namely $a^n\int i^{n^2}\Omega_t\wedge\overline\Omega_t\to c>0$, and $\int\omega_a^n=c' a^n$ give (H2) and (H4) in these normalized coordinates. The bounded diameter in (H1) follows from \cite{LiTosatti}. Thus every metric input in the theorem is verified on these compact subcollars.
+
+Suppose $p=(u_0,b^0,0)$ has the expansion. Theorem~\ref{thm:main} gives a fixed real neighborhood with uniform actual-potential convergence to smooth $U$, with positive Hessian. The exchanged chart has the same convergence by symmetry. Choose a small interval $J$ about $u_0$ and box $K$ about $b^0$ in this neighborhood, so $2\inf J+\inf_K B>1$. For arbitrary $u,r\in J$, $b\in K$, prescribe $x=t^u,y=t^r,w_j=t^{b_j}$ for $t>0$. Solving for $z$ near a simple root of $z^d+1=0$ is possible since the perturbation of that equation is $O(|t|^\nu)$ for some $\nu>0$ uniformly on the box. The remaining equation is
+\[
+ z^d+1+t^{u+r+B-1}z+t^{du}+t^{dr}+\sum_jt^{db_j}=0.
+\]
+Thus the same actual point has first real coordinates $(u,b,v_t)$ and exchanged coordinates $(r,b,v_t)$ with $v_t\to0$ uniformly. It lies in both small-root charts. The scalar potentials agree there. Uniform convergence in both neighborhoods yields $U(u,b,0)=U(r,b,0)$ for all $u,r,b$. This contradicts the positive definite Hessian near $p$. Thus no such point has the Alexandrov expansion.
+\end{proof}
+This strengthens the earlier boxwise obstruction to a statement at every point of the indicated half-wall, concerning second-order regularity of the unadapted envelope. It is not an obstruction to regularity in a different, adapted chart. No claim about pointwise metric-depth failure at every angular point over the wall follows from this corollary.
+
+\paragraph{What remains unknown.}
+Theorem~\ref{thm:main} transfers second-order regularity of a convex real envelope to full Ricci-flat ellipticity without requiring an adapted comparison property or an intrinsic metric buffer. It does not supply the second-order expansion at an arbitrarily selected wall point. Alexandrov's theorem gives such expansions almost everywhere for ambient Lebesgue measure, which is insufficient on a codimension-one face. The new obstruction in Corollary~\ref{cor:cancel} explains why one cannot simply assume that generic algebraic regularity of a face forces this expansion. The remaining target is to select metric-adapted charts or branch cuts and establish the real envelope's second-order expansion on the desired face patches. Then Corollary~\ref{cor:scale} supplies long regular overlaps for the earlier conditional mass-isolation/gluing argument. The singular-fibre construction and disjointness of exceptional calibrated supports still require separate theorems. None of this proves strong SYZ in general.
+
+\paragraph{Relation to prior work and priority.}
+Li's metric SYZ implication \cite{LiMetric,LiVI}, together with Blum--Liu's valuative independence \cite{BlumLiu}, addresses the large-measure regular fibration formulation, not global singular-fibre extension. The $C^0$ hybrid convergence and global section estimates in Li \cite{LiHybrid} are important prior work. In particular Proposition 4.2 there already uses a weighted combination of metrics in an extension estimate; we do not claim novelty for metric interpolation, H\"ormander localization, or the Ricci-nonnegative Bochner estimate. The specific addition of this note is the small-slope angular moment, bounded-range integer-monomial choice, fractional reference twist with bounded norm loss, and the resulting uniform quadratic approximation on the full moving tube from envelope data alone. The prior small-perturbation argument assumes suitable potential approximation; here that is the conclusion of Proposition~\ref{prop:quad}. The adapted affine comparison results of Pille-Schneider \cite{Pille} and Yamamoto \cite{Yamamoto}, and the special hyperk\"ahler strong SYZ result of Engel--Mauri \cite{EngelMauri}, have different scope. The literature search through 12 December 2026 did not locate the precise implication stated here. Publication-level novelty is not established and independent expert checking is required.
+
+\paragraph{Disclosure.}
+This manuscript is an internal mathematical research note prepared with substantial generative AI assistance (ChatGPT), including development of the proof, adversarial checks, literature search, drafting and typesetting. No independent human validation or journal review is claimed. The email addresses on the title page are the designated contact line, not assertions of individual human authorship. No external submission or posting has been made. The earlier internal manuscripts are unchanged.
+
+\begin{thebibliography}{99}
+\bibitem{BlumLiu} H. Blum and Y. Liu, \emph{Valuative independence for Calabi--Yau varieties}, arXiv:2604.27890v2 (25 November 2026). \url{https://arxiv.org/abs/2604.27890v2}.
+\bibitem{DS} S. K. Donaldson and S. Sun, \emph{Gromov--Hausdorff limits of K\"ahler manifolds and algebraic geometry}, Acta Math. \textbf{213} (2014), 63--106. \url{https://doi.org/10.1007/s11511-014-0116-3}.
+\bibitem{EngelMauri} P. Engel and M. Mauri, \emph{Hyperk\"ahler SYZ conjecture}, arXiv:2610.12277v2 (2 December 2026). \url{https://arxiv.org/abs/2610.12277v2}.
+\bibitem{LiMetric} Y. Li, \emph{Metric SYZ conjecture and non-archimedean geometry}, arXiv:2007.01384. \url{https://arxiv.org/html/2007.01384}.
+\bibitem{LiFermat} Y. Li, \emph{SYZ conjecture for Calabi--Yau hypersurfaces in the Fermat family}, arXiv:1912.02360. \url{https://arxiv.org/abs/1912.02360}.
+\bibitem{LiHybrid} Y. Li, \emph{Degeneration of Calabi--Yau metrics and canonical basis}, arXiv:2505.11087v1 (16 May 2025). \url{https://arxiv.org/html/2505.11087v1}.
+\bibitem{LiVI} Y. Li, \emph{Valuative independence and metric SYZ conjecture}, arXiv:2605.00516v1 (1 May 2026). \url{https://arxiv.org/html/2605.00516v1}.
+\bibitem{LiSchoen} P. Li and R. Schoen, \emph{$L^p$ and mean value properties of subharmonic functions on Riemannian manifolds}, Acta Math. \textbf{153} (1984), 279--301. \url{https://doi.org/10.1007/BF02392380}.
+\bibitem{LiTosatti} Y. Li and V. Tosatti, \emph{Diameter bounds for degenerating Calabi--Yau metrics}, J. Differential Geom. \textbf{127} (2024), 603--614. \url{https://arxiv.org/abs/2006.13068}.
+\bibitem{NXY} J. Nicaise, C. Xu and T. Y. Yu, \emph{The non-archimedean SYZ fibration}, Compos. Math. \textbf{155} (2019), 953--972. \url{https://arxiv.org/abs/1802.00287}.
+\bibitem{Pille} L. Pille-Schneider, \emph{Hybrid toric varieties and the non-archimedean SYZ fibration on Calabi--Yau hypersurfaces}, arXiv:2210.05578. \url{https://arxiv.org/abs/2210.05578}.
+\bibitem{Savin} O. Savin, \emph{Small perturbation solutions for elliptic equations}, Comm. Partial Differential Equations \textbf{32} (2007), 557--578.
+\bibitem{Yamamoto} Y. Yamamoto, \emph{Non-archimedean SYZ fibrations via tropical contractions}, Selecta Math. \textbf{32} (2026), article 56. \url{https://doi.org/10.1007/s00029-026-01167-5}.
+\end{thebibliography}
+\end{document}
