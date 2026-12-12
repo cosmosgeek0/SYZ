@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exponential metric-depth obstruction at logarithmic walls of degenerating Calabi--Yau hypersurfaces},pdfsubject={Strong SYZ research note for verification}}
+\usepackage{enumitem}
+\allowdisplaybreaks[1]
+\setlist{nosep}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\MA}{\operatorname{MA}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ddc}{i\partial\bar\partial}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\Log}{\operatorname{Log}}
+\title{Exponential metric-depth obstruction at logarithmic walls of degenerating Calabi--Yau hypersurfaces\\[4pt]\large A two-chart cancellation theorem and a periodic local model}
+\author{\small \texttt{admin@cosmosgeek.org}\\\small\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 --- research note for independent verification}
+\begin{document}
+\maketitle
+\begin{abstract}
+A proposed approach to strong Strominger--Yau--Zaslow (SYZ) asks for subexponential intrinsic metric depth of fixed smaller logarithmic torus collars inside larger ones. We prove that this assertion is false for arbitrary toroidal model charts, even for the actual compact Ricci-flat metrics of the Fermat degeneration in every complex dimension $n\ge2$. The obstruction is a rectangular family of cancellation points in two competing holomorphic charts. Uniform boundedness of the local potentials and a positive complex Monge--Amp\`ere density imply a quantitative non-flattening estimate for their angular averages. Cancellation then forces an angular potential deficit bounded below independently of the degeneration parameter in at least one chart. A local exponential-integrability estimate and an intrinsic Ricci-nonnegative mean-value inequality turn this into an exponentially short escape path. In the symmetric Fermat case the conclusion holds in each of the exchanged charts. For quartic K3 surfaces we also obtain positive singular real Monge--Amp\`ere mass on the wall in these unadapted coordinates. An explicit smooth periodic partial-Legendre model gives the corresponding purely local obstruction, with exactly constant density and bounded intrinsic diameter. These are obstructions to a model-independent analytic implication, not to the existence of special Lagrangian fibrations in metric-adapted coordinates. They neither reprove the established metric SYZ result nor resolve strong SYZ.
+\end{abstract}
+
+\section{Statement and normalization}
+Put $a=(\log |t|^{-1})^{-1}$. For a real domain $D\subset\R^n$ let
+\[
+ \calC_a(D)=D+i(\R^n/2\pi a\mathbb Z^n),
+\]
+with the indicated complex structure, and use Haar probability measure $d\bar\theta$ on its angular torus. When the tube is embedded in a compact Ricci-flat K\"ahler manifold $(X_t,g_t)$, and $D_0\Subset D_1\Subset D$, set
+\[
+ d_t(D_0,D_1)=\inf_{p\in\calC_a(D_0)}\dist_{g_t}(p,X_t\setminus\calC_a(D_1)).
+\]
+The distance is ambient, not a coordinate distance. The depth assertion considered in the preceding internal wall-collar note was
+\begin{equation}\label{eq:target}
+ a\log(1+d_t(D_0,D_1)^{-1})\longrightarrow0.
+\end{equation}
+It would suffice to transmit bounded potentials to the wall in a common logarithmic chart (Section~\ref{sec:depth}). We show that it cannot be required of every regular toroidal model chart.
+
+\begin{theorem}[Compact metric-depth obstruction]\label{thm:main}
+For every $n\ge2$, consider the Fermat degeneration
+\begin{equation}\label{eq:fermat}
+ X_t=\left\{\prod_{j=0}^{n+1}Z_j+t\sum_{j=0}^{n+1} Z_j^{n+2}=0\right\}\subset\PP^{n+1},\qquad 0<t\ll1.
+\end{equation}
+Let $g_t$ be the unique Ricci-flat metric in the class $a[\omega_{\rm FS}]$ on $X_t$. There is a fixed real rectangular domain $D$, an embedded holomorphic logarithmic tube $\calC_a(D)$ crossing a regular one-dimensional central stratum of a reduced minimal snc model, and fixed $D_0\Subset D_1\Subset D$, such that for some $c,C>0$ and every sufficiently small $t>0$,
+\begin{equation}\label{eq:main}
+ d_t(D_0,D_1)\le C e^{-c/a}.
+\end{equation}
+In particular $\liminf_{t\downarrow0}a\log(1+d_t(D_0,D_1)^{-1})\ge c>0$. The same assertion holds in the chart obtained by exchanging the two indicated projective coordinates. It holds on any fixed nontrivial rectangular subpatch of the cancellation region specified in Section~\ref{sec:fermat}, with constants allowed to depend on the subpatch and the containing collar.
+\end{theorem}
+
+The Fermat family is a standard maximally degenerate polarized Calabi--Yau family, not a prescribed local metric. The regularity of the model along the stratum does not make its retraction the metric-adapted retraction. The proof needs neither a conjectural real equation on the wall nor a gluing theorem for special Lagrangian fibres.
+
+The ingredients used below are: established uniform potential and volume asymptotic estimates for the Fermat degeneration \cite{LiFermat}; the global diameter bound \cite{LiTosatti}; the known small snc resolutions \cite{Pille}; elementary convexity; and a quantitative angular concentration argument. We give proofs of the last argument and of all deductions from these inputs. The two-chart cancellation argument works more generally (Theorem~\ref{thm:two}). Section~\ref{sec:local} is independent of compact degenerations and uses a periodic harmonic kernel of Gibbons--Hawking/Ooguri--Vafa type.
+
+\section{Angular concentration and intrinsic depth}\label{sec:depth}
+Let $U_a$ be a smooth strictly plurisubharmonic real potential on $\calC_a(D)$, uniformly bounded on compact real subdomains. Define
+\[
+ S_a(x)=\max_\theta U_a(x,a\theta),\qquad A_a(x)=\int_{\T^n} U_a(x,a\theta)\,d\bar\theta,\qquad W_a=S_a-U_a.
+\]
+The angular coordinates in this formula may have either sign convention. We write $H_{U_a}=((U_a)_{i\bar j})$ in the normalized complex logarithmic coordinates, so $\omega_a=\ddc U_a$ and $g_a=2\Re H_{U_a}$ in real tangent notation.
+
+\begin{lemma}[Fibre-scale concentration]\label{lem:concentration}
+On each fixed compact real subdomain of $D$ one has, with uniform constants,
+\begin{equation}\label{eq:conc}
+ 0\le S_a-A_a\le Ca,\qquad
+ \int e^{cW_a/a}\,dx\,d\bar\theta\le C.
+\end{equation}
+Both $S_a$ and $A_a$ are convex and have uniform interior Lipschitz bounds on real boxes. If a measure has uniformly bounded density with respect to $dx\,d\bar\theta$, the measure of $\{W_a>h\}$ in such a subdomain is at most $Ce^{-ch/a}$.
+\end{lemma}
+\begin{proof}
+Angular averaging preserves plurisubharmonicity. For the angular maximum, take at a center a maximizing translate of the smooth potential, apply the submean inequality to it on any complex line, and dominate the circle values by the maximum. The maximum is continuous, hence plurisubharmonic. Both functions are independent of the imaginary coordinates, so are convex in the real ones. Uniform bounds imply uniform interior Lipschitz bounds, denoted by $L$ below. Work in a slightly larger compact real box or a finite collection of such boxes.
+
+Fix $x_0$ in the smaller domain and a maximizing angle $y_0$. On the universal cover take a ball $B_{Ra}^{2n}(x_0+iy_0)$ with $R$ fixed large enough to contain $B_a^n(x_0)\times(y_0+[-\pi a,\pi a]^n)$. The submean inequality gives
+\[
+ \int_{B_{Ra}^{2n}}(S_a(\Re z)-U_a(z))\,dV\le LRa\,\vol(B_{Ra}^{2n}).
+\]
+The integrand is nonnegative. Restrict to the product just indicated and integrate over the full period. It follows that $\int_{B_a^n(x_0)}(S_a-A_a)\,dx\le Ca^{n+1}$. The $2L$-Lipschitz bound gives the first estimate of \eqref{eq:conc} at $x_0$.
+
+For the exponential estimate put
+\[
+ v(\zeta)=a^{-1}\big(U_a(x_0+iy_0+a\zeta)-S_a(x_0)\big).
+\]
+On a fixed sufficiently large ball this is plurisubharmonic, $v(0)=0$, $v\le LR$. We recall an elementary uniform exponential-integrability proof. Restrict to any complex line through zero. On a disc of radius $R_1=3R/4$, Jensen's formula at zero, using a larger disc, bounds the Riesz mass $m$ uniformly. On that disc write $v=h-\int G\,d\nu$, with $\nu=(2\pi)^{-1}\Delta v$ and $G$ the positive Green kernel. The harmonic function $h$ satisfies $h\le LR$ and $h(0)\ge0$. Harnack gives a uniform lower bound for $h$ on the disc of radius $R/2$. Since $G(\zeta,\eta)\le\log(2R_1/|\zeta-\eta|)$, Jensen's inequality for $\nu/m$ yields, for $cm\le1$,
+\[
+ e^{-cv(\zeta)}\le C\int (2R_1/|\zeta-\eta|)^{cm}\,d\nu(\eta)/m.
+\]
+The disc integral is uniformly bounded by local integrability of $|\zeta-\eta|^{-1}$ in two real dimensions. For $m=0$ use the harmonic lower bound. Averaging the line integrals in polar coordinates in $\C^n$ gives a uniform integral of $e^{-cv}$ on the ball of radius $R/2$. Choose $R$ large enough that this ball contains $B_1^n\times[-\pi,\pi]^n$. On the original product, $W_a/a\le L-v$. Changing variables and normalizing angular measure gives an integral bound $Ca^n$ over $B_a(x_0)\times\T^n$. A real mesh with $O(a^{-n})$ balls covers the compact domain, proving \eqref{eq:conc}. Markov's inequality gives the tail bound.
+\end{proof}
+
+\begin{proposition}[Intrinsic depth versus angular defect]\label{prop:depth}
+Suppose the tubes are embedded in compact connected Ricci-flat manifolds with $\diam(X_t,g_t)\le D_*$, the normalized Riemannian volume $\mu_t$ has uniformly bounded density on compact logarithmic subcollars, and
+\[
+ \det H_{U_a}=f_a>0,\qquad
+ \sup_{x\in D_1,\theta,\theta'}|\log f_a(x,\theta)-\log f_a(x,\theta')|\le\ve_a\to0.
+\]
+For $p\in\calC_a(D_1)$ and $0<r\le1$ such that $B_{g_t}(p,2r)\subset\calC_a(D_1)$,
+\begin{equation}\label{eq:depth}
+ W_a(p)\le Ca\big(1+\log((D_*+1)/r)\big)+C\ve_a r^2.
+\end{equation}
+In particular a fixed positive defect $W_a(p)\ge h>0$ implies, for all sufficiently small $a$,
+\begin{equation}\label{eq:escape}
+ \dist_{g_t}(p,X_t\setminus\calC_a(D_1))\le C_h e^{-c_h/a}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose an angular translation $\alpha$ maximizing the potential at $p$ and put $w=U_a(\cdot+i\alpha)-U_a$. On the tube the arithmetic--geometric mean inequality gives
+\[
+ \operatorname{tr}_{H_{U_a}}H_{U_a(\cdot+i\alpha)}\ge n(f_a(\cdot+i\alpha)/f_a)^{1/n}\ge n-C\ve_a.
+\]
+Thus $\Delta_{g_t}w\ge-C\ve_a$ and the positive part is a weak subsolution with the same bound. It satisfies $0\le w_+\le W_a$ and $w_+(p)=W_a(p)$. The intrinsic local mean-value inequality on a Ricci-nonnegative manifold, for a nonnegative weak subsolution with constant lower Laplacian bound, gives
+\[
+ W_a(p)\le C\left(\frac{\int_B W_a^2\,d\mu_t}{\mu_t(B)}\right)^{1/2}+C\ve_a r^2,\qquad B=B_{g_t}(p,r).
+\]
+Here the equation is used only on the contained ball of radius $2r$; no coordinate ellipticity is assumed. This is the usual volume-normalized local Moser estimate on Ricci-nonnegative balls \cite{LiSchoen,SaloffCoste}. Write $m=\mu_t(B)$. By Lemma~\ref{lem:concentration}, the fraction of $B$ with $W_a>h'$ is at most $\min(1,Cm^{-1}e^{-ch'/a})$. Layer-cake integration, splitting at $(a/c)\log(C'/m)$, bounds the normalized squared integral by $Ca^2(1+\log(1/m))^2$. Bishop--Gromov gives $m\ge(r/(D_*+1))^{2n}$, proving \eqref{eq:depth}. Take $r$ equal to the smaller of $1$ and one quarter of the actual ambient distance to the complement. If $W_a(p)\ge h$ and $a$ is small, the error $C\ve_a r^2$ is at most $h/2$, so the logarithm in \eqref{eq:depth} must be at least $h/(2Ca)-1$. This proves \eqref{eq:escape}. In particular the cap $r=1$ cannot occur for small $a$.
+\end{proof}
+
+The last argument is a contrapositive use of the depth estimate. It does not assume that a ball of any predetermined positive radius remains in the chart.
+
+\section{Quantitative non-flattening of a wall patch}\label{sec:nonflat}
+We isolate the convex argument that gives a persistent defect in the compact example. Write the real coordinates as $(u,b,v)\in\R\times\R^{n-2}\times\R$, with $b$ absent for $n=2$. Let $J$ be a compact interval of positive length, $K$ a compact rectangular box with nonempty interior in $\R^{n-2}$ (the empty product for $n=2$), and suppose a fixed larger open box contains $J\times K\times[-v_0,v_0]$ for $v_0>0$.
+
+\begin{lemma}[Non-flattening lemma]\label{lem:nonflat}
+Suppose $A$ is a smooth strictly convex function on the larger box with $|\nabla A|\le L$ and $\det D^2A\ge\lambda>0$ there. There is a constant $\kappa>0$, depending only on the fixed boxes, $L$, and $\lambda$, such that
+\begin{equation}\label{eq:nonflat}
+ \sup_{b\in K}\osc_{u\in J} A(u,b,0)\ge\kappa.
+\end{equation}
+For $n=2$ it follows that the restriction to the interior wall of any locally uniform limit of such functions is strictly convex. More generally no such limit can be affine in the $u$ direction with a single fixed slope throughout a nontrivial tangential box.
+\end{lemma}
+\begin{proof}
+Set $\epsilon=\sup_{b\in K}\osc_{u\in J}A(u,b,0)$. We may take $L\ge1$. Choose a fixed smaller interval $I\Subset J$ with buffer $l>0$, and write $P=I\times K$. By the Lipschitz bound, for each fixed $b$ and $0\le v\le v_0$, the oscillation on $J$ is at most $\epsilon+2Lv$. Convexity bounds the $u$ derivatives at the endpoints of $I$ by $(\epsilon+2Lv)/l$ in absolute value. Integrating $A_{uu}$ over $P$ therefore gives
+\[
+ \int_P A_{uu}(u,b,v)\,du\,db\le C(\epsilon+v).
+\]
+For each of the $b_j$ directions, integration of $A_{b_jb_j}$ over $P$ and the gradient bound at the endpoints give $\int_P A_{b_jb_j}\le C$. All diagonal entries are positive. Hadamard's inequality for positive definite matrices and H\"older's inequality imply
+\[
+ \lambda |P|^n\le \left(\int_P A_{uu}\right)\left(\prod_j\int_P A_{b_jb_j}\right)\left(\int_P A_{vv}\right).
+\]
+Thus $\int_P A_{vv}\ge c/(\epsilon+v)$. Integrating over $0<v<v_0$ and using the gradient bound gives
+\[
+ c\log(1+v_0/\epsilon)\le \int_P(A_v(u,b,v_0)-A_v(u,b,0))\,du\,db\le2L|P|.
+\]
+If $\epsilon=0$, interpret the lower bound as divergent. Otherwise rearrange to obtain a fixed positive lower bound for $\epsilon$. For the limit assertion, subtract an affine function of $u$ if the restriction were affine on an interval or on a tangential box; the Hessian is unchanged and the new interior gradient bound is still uniform. Locally uniform convergence would contradict \eqref{eq:nonflat} on that interval or box.
+\end{proof}
+
+\begin{remark}
+The determinant lower bound is essential, but no upper Hessian bound is used. In dimension $n\ge3$ the lemma does not assert strict convexity on each individual tangential line: its conclusion is uniform non-flattening on a tangential box. This avoids incorrectly excluding Pogorelov-type contact sets.
+\end{remark}
+
+If $U_a$ is as in Section~\ref{sec:depth} with $\det H_{U_a}\ge\lambda_0>0$, averaging the complex Hessian in the angular variables yields
+\begin{equation}\label{eq:avgdet}
+ D^2A_a=4\langle H_{U_a}\rangle_\theta,\qquad \det D^2A_a\ge4^n\lambda_0.
+\end{equation}
+Indeed all imaginary derivative terms integrate to zero, and $\det^{1/n}$ is concave on positive Hermitian matrices. Consequently Lemma~\ref{lem:nonflat} applies to $A_a$, and by \eqref{eq:conc} the oscillation assertion also holds for $S_a$ for small $a$.
+
+\section{A general two-chart obstruction}
+\begin{theorem}[Cancellation obstruction]\label{thm:two}
+Suppose that compact Ricci-flat manifolds as in Proposition~\ref{prop:depth} contain two embedded logarithmic charts $\calC_a(D^{(i)})$, $i=1,2$, with bounded scalar potentials $U_a^{(i)}$. Assume the normalized volume density bounds, uniform positive lower complex Hessian determinants, and vanishing angular log-density oscillation required in that proposition. The charts have real coordinates $(u,b,v)$ and $(r,b,v')$, respectively, and both contain a fixed real neighborhood of $J\times K\times\{0\}$ as in Lemma~\ref{lem:nonflat}. Assume that for every $u,r\in J$ and $b\in K$, there is a point $p_a(u,r,b)$ in their intersection such that its coordinates in the respective charts satisfy
+\begin{equation}\label{eq:cancelhyp}
+ (u,b,v_a),\quad(r,b,v_a'),\qquad |v_a|+|v_a'|\le h_a\to0,\qquad
+ |U_a^{(1)}(p_a)-U_a^{(2)}(p_a)|\le\eta_a\to0,
+\end{equation}
+uniformly in these parameters. For any fixed neighborhoods $D_0^{(i)}\Subset D_1^{(i)}\Subset D^{(i)}$ of the indicated compact real patch, at least one of the two chart depths is at most $Ce^{-c/a}$ for each sufficiently small $a$. If the two charts and potentials are exchanged by an isometry with the same real-coordinate domains, the depth bound holds for both.
+\end{theorem}
+\begin{proof}
+Let $\delta_a$ be the maximum of the two suprema of the angular deficits on $\calC_a(D_0^{(i)})$. They are finite by the potential bounds. At $p_a(u,r,b)$ and for small $a$, the two potentials differ by at most $\eta_a$ and each differs from its envelope $S_a^{(i)}$ by at most $\delta_a$. By the interior Lipschitz bounds in Lemma~\ref{lem:concentration},
+\[
+ |S_a^{(1)}(u,b,0)-S_a^{(2)}(r,b,0)|\le 2\delta_a+\eta_a+Lh_a.
+\]
+Fixing any $r\in J$ and using this for all $u\in J$ shows that the oscillation of the first envelope along $J$ is at most $4\delta_a+2\eta_a+2Lh_a$, uniformly in $b$. By \eqref{eq:avgdet}, Lemma~\ref{lem:nonflat}, and $S_a^{(1)}-A_a^{(1)}=O(a)$, the supremum of this oscillation over $b\in K$ is bounded below by a fixed positive constant. Hence $\delta_a\ge c_0>0$ for small $a$. Choose a point in the corresponding smaller tube with deficit at least $c_0/2$; Proposition~\ref{prop:depth} proves the escape bound. If the charts are exchanged by an isometry with identical domains, their depths coincide, giving the final assertion.
+\end{proof}
+
+\begin{remark}
+Equality of scalar potentials in the overlap is a genuine hypothesis. It holds if the same nonvanishing frame of the polarization is used in both charts. One can also allow a difference of separate affine functions of the real coordinates plus a uniform $o(1)$ by subtracting those affine functions; the Hessians and angular deficits are unchanged. A general transition involving cancellation terms must be checked, not discarded. The theorem uses a rectangular family of intersection points, not just a single intersection or equality of two potentials on the Gauss section.
+\end{remark}
+
+\section{Verification in the Fermat degeneration}\label{sec:fermat}
+\subsection{The family and actual common tubes}
+Let $m=n+2$. The hypersurfaces \eqref{eq:fermat} are smooth for $0<|t|<1/m$: if a projective coordinate is zero, a nonzero coordinate has nonzero derivative of the defining polynomial; if all are nonzero, simultaneous vanishing of the derivatives would imply $\prod Z_j=-mtZ_i^m$ for every $i$, and hence $|mt|=1$. Adjunction gives trivial canonical bundle. The family is the large complex structure limit studied in \cite{LiFermat,Pille}. For clarity about the model, the standard successive blow-ups of central components give a reduced minimal snc model with unchanged skeleton, the boundary of the $(n+1)$-simplex \cite[Corollary~4.15]{Pille}. The monodromy is maximal: in the semistable weight spectral sequence the weight-zero part of limiting $H^n$ is the $H^n$ of this dual complex, which is nonzero, and the monodromy weight filtration then gives $N^n\ne0$ and $N^{n+1}=0$ (see \cite{Steenbrink,NXY}).
+
+Work in $Z_{n+1}=1$ and write the remaining affine coordinates as $x,y,z,w_1,\ldots,w_{n-2}$. Put $W=\prod_j w_j$ and $F=x^m+y^m+z^m+\sum_jw_j^m+1$. The equation is
+\begin{equation}\label{eq:affine}
+ xyzW+tF=0.
+\end{equation}
+We use normalized real logarithms
+\[
+ u=-a\log|x|,\quad b_j=-a\log|w_j|,\quad v=-a\log|z|,\quad B=\sum_j b_j,
+\]
+and write $r=-a\log|y|$ for the other chart. With $\delta=1/(100m)$, choose
+\begin{equation}\label{eq:domain}
+ D=(1/5,4/5)\times(1/(16n),1/(8n))^{n-2}\times(-\delta,\delta).
+\end{equation}
+In the first chart $x,w_j,z$ are independent nonzero variables with these exponents and arbitrary angles. On $D$, $B<1/8$ and $1-u-B-v>3/40-\delta$. It follows that
+\[
+ |t/(xzW)|\,|x^m+z^m+\textstyle\sum_j w_j^m+1|\le C t^{1/16}.
+\]
+On $|y|=t^{1/32}$, the polynomial $y+(t/(xzW))(x^m+z^m+\sum_j w_j^m+1+y^m)$ has its linear term strictly dominating the others for small $t$. Rouch\'e gives a unique simple root inside that circle. It depends holomorphically on the independent coordinates by uniqueness and the implicit function theorem, and the equation gives $|y|\le Ct^{1/16}$. Thus this is a genuine injectively embedded open holomorphic tube, not an asymptotic parameterization. Normalized complex logarithms of the independent coordinates have imaginary period $2\pi a$. The second chart is the identical construction with $x$ and $y$ exchanged.
+
+\subsection{The tube crosses a regular central stratum}
+The one-dimensional coordinate stratum is the line $C$ defined by $x=y=w_j=0$, with coordinate $z$ on its affine piece and endpoints $0,\infty$. Here is the model description identifying the first tube with a common collar across that stratum. Choose the small resolution ordering that blows up the central components corresponding to $x,w_j$ before the one corresponding to $y$, leaving the latter unblown in the standard construction of \cite[Corollary~4.15]{Pille}. In the chart of each blow-up where the previous base factor is divisible by that coordinate, replace that factor by the corresponding quotient. Over $z\ne0,\infty$ the resulting local equation is
+\[
+ yz=-r_0F,\qquad t=xWr_0.
+\]
+Near the strict transform of $C$ the derivative in $y$ is $z\ne0$, including at roots of $z^m+1$. Thus $x,w_j,r_0,z$ are holomorphic coordinates there. The model is smooth with reduced normal crossings divisor. At $z=0$ the polynomial $F$ is a unit near $C$ and the component blow-ups are isomorphisms there; putting $q=-y/F$ gives $t=xWzq$. On the overlap $q=r_0/z$, so it extends analytically also at the resolution charts over $z^m+1=0$. At infinity, use $Z_2=1$, put $z'=1/z$, $x'=x/z$, $w_j'=w_j/z$, and $q'=z^{n+1}q$. The exact equation there is $t=x'(\prod w'_j)z'q'$. These are the monomial transitions of the analytic normal-bundle charts. The strict transform of $C$ is a rational curve, with two endpoint divisors, and all components containing it have multiplicity one. These coordinates exhibit a regular toroidal neighborhood directly; no convergence of formal coordinates is being assumed.
+
+The entire first tube of \eqref{eq:domain} lies in this neighborhood for small $t$. Indeed near $z=0$ the exponent of $q=t/(xWz)$ is $1-u-B-v>0$, and the other normal variables $x,w_j$ have positive exponents. Near infinity the exponents of $x',w'_j$ are $u-v,b_j-v$, and that of $q'$ is $1-u-B+nv>0$, uniformly. On the remaining compact annulus of the stratum all the same normal variables tend to zero. The exponent $v=0$ is the intervening codimension-one skeleton face in these coordinates. If a negative-normal-bundle presentation is desired, blow up its endpoints twice: dividing each transverse coordinate by the endpoint parameter at each step twists the corresponding normal summand by $\mathcal O(-1)$. The original transverse summands have degrees $1$ (for $x,w_j$) and $-(n+1)$ (for $q$), so the transformed ones are negative. The bounds in \eqref{eq:domain}, or a further fixed decrease of $\delta$, ensure that all transformed normal exponents remain positive. This operation is unnecessary for the small-resolution collar itself. The second tube arises from the exchanged ordering. The algebraic model choices here need not be the preferred metric-adapted choices.
+
+\subsection{Metric inputs in these tubes}
+Normalize $\omega_{\rm FS}=\ddc\log(\sum |Z_i|^2)$ in homogeneous local frames. A different fixed Fubini--Study normalization rescales the Ricci-flat metrics and their potentials by a fixed positive constant. Write $\omega_t=a\omega_{\rm FS}+\ddc\varphi_t$ with $\sup_{X_t}\varphi_t=0$. Li's uniform bound \cite[Theorem~4.23 in the arXiv version]{LiFermat} gives $|\varphi_t|\le C$. In the projective affine frame used above, the scalar potential is
+\[
+ U_t=\varphi_t+a\log(1+|x|^2+|y|^2+|z|^2+\textstyle\sum_j|w_j|^2).
+\]
+It is uniformly bounded on both tubes by \eqref{eq:domain}; the Fubini--Study term is at most $2\delta+Ca$. It defines the same scalar value on chart intersections. Symmetry of \eqref{eq:fermat}, the polarization, the Fubini--Study form and uniqueness of the normalized potential imply exact invariance under $x\leftrightarrow y$.
+
+The residue holomorphic volume form in the first tube is, up to a fixed sign,
+\begin{align*}
+ \Omega_t&=\frac{dx\wedge dw_1\wedge\cdots\wedge dw_{n-2}\wedge dz}{xzW+mt y^{m-1}}\\
+ &=\left(1+\frac{mt y^{m-1}}{xzW}\right)^{-1}d\log x\wedge d\log w_1\wedge\cdots\wedge d\log w_{n-2}\wedge d\log z.
+\end{align*}
+The factor in parentheses is $1+O(t^\gamma)$ uniformly on the tube for a fixed $\gamma>0$ by the estimates above. This includes all angles and cancellation points. The Fermat volume asymptote \cite[Proposition~3.14]{LiFermat} gives $\int_{X_t}i^{n^2}\Omega_t\wedge\overline\Omega_t\asymp a^{-n}$, with the corresponding rescaled total integral converging to a positive constant. Since $\int\omega_t^n$ is a positive constant times $a^n$, the Ricci-flat volume equation in normalized logarithmic coordinates implies
+\begin{equation}\label{eq:density}
+ \det H_{U_t}=\lambda_t(1+O(t^\gamma)),\qquad \lambda_t\longrightarrow\lambda_*>0.
+\end{equation}
+In particular the angular log-density oscillation is $O(t^\gamma)$, and the normalized Riemannian volume has bounded density above and below relative to $du\,db\,dv\,d\bar\theta$. The diameter bound in this normalization follows from \cite{LiTosatti}. These verify all the metric hypotheses of Theorem~\ref{thm:two}. The same verification applies to the exchanged chart.
+
+\subsection{Cancellation and proof of Theorem~\ref{thm:main}}
+Take $J=[11/20,31/50]$ and $K=[5/(64n),7/(64n)]^{n-2}$, with the empty product convention. Any smaller compact interval and box of positive size also work. More generally one can use any such boxes in $D\cap\{v=0\}$ for which $2\inf J+\inf_K B>1$; we restrict to fixed interior boxes. For $u,r\in J$ and $b\in K$, prescribe $x=t^u$, $y=t^r$, $w_j=t^{b_j}$, all positive real. The remaining equation for $z$ is
+\begin{equation}\label{eq:root}
+ z^m+1+t^{u+r+B-1}z+t^{mu}+t^{mr}+\textstyle\sum_jt^{mb_j}=0.
+\end{equation}
+All the perturbation coefficients tend uniformly to zero at a positive power of $t$. Choose any simple root $\zeta$ of $z^m+1=0$; $|\zeta|=1$. Rouch\'e and simplicity give a root $z_t$ with $|z_t-\zeta|\le Ct^\beta$ for some $\beta>0$, uniformly in the prescribed parameters (or apply the local analytic inverse theorem to this polynomial near $\zeta$). Thus $v_t=-a\log|z_t|=O(at^\beta)$. Both $x$ and $y$ are smaller than $t^{1/32}$, so the point lies on the unique small-root branch of each chart. The real coordinates there are exactly $(u,b,v_t)$ and $(r,b,v_t)$. The scalar potentials agree there, as they are evaluations in the same projective affine frame. This proves \eqref{eq:cancelhyp} with $\eta_a=0$.
+
+Choose nested fixed rectangular neighborhoods $D_0\Subset D_1\Subset D$ of $J\times K\times\{0\}$ (shrinking the patch if necessary). Theorem~\ref{thm:two} proves \eqref{eq:main} for at least one of the two charts; the exchange symmetry is an isometry and identifies their real domains, so it holds in each. It also shows that a point with fixed defect can be found at one of the cancellation points of \eqref{eq:root}: otherwise the comparison of envelopes in the proof of Theorem~\ref{thm:two} would contradict Lemma~\ref{lem:nonflat}. This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{remark}[Scope of the compact counterexample]
+The failure is at all sufficiently small positive parameters, not just along a specially chosen sequence. It occurs in genuine tubes with exact vanishing symplectic periods, since their potentials are single-valued. These tubes come from algebraically regular faces but use one fixed model ordering. The preferred barycentric retractions in the symmetric Fermat case use different orderings on different regions, as in \cite{LiFermat,Pille,MPS,Yamamoto}. Theorem~\ref{thm:main} does not refute the existence of those adapted retractions, and does not assert that their metric depths fail.
+\end{remark}
+
+\section{Singular real Monge--Amp\`ere mass in the compact quartic case}
+The previous result does not rely on existence of any limiting real equation. For $n=2$ we can also show a failure of that equation in the unadapted chart. Let $S_t,A_t$ be the first angular envelope and mean. On compact subdomains they are uniformly bounded convex functions, with $S_t-A_t\to0$. Every sequence has a subsequence converging locally uniformly to a common convex $U(u,v)$. In this section $D=(1/5,4/5)\times(-\delta,\delta)$.
+
+\begin{theorem}[Positive singular wall mass]\label{thm:singcompact}
+For the quartic Fermat K3 family, every such subsequential convex limit in the first chart has positive Alexandrov Monge--Amp\`ere mass on every nontrivial compact interval $I\times\{0\}$ with $I\Subset(1/2,3/4)$. In particular its real Monge--Amp\`ere measure is not a constant multiple of Lebesgue measure across those wall patches.
+\end{theorem}
+\begin{proof}
+For a fixed nonzero $v$ of sufficiently small absolute value and for $u$ in a compact interval with reflected coordinates in $D$, the equation \eqref{eq:affine} and the small-root bound imply uniformly over angles
+\[
+ r_t=-a\log|y|=\begin{cases}1-u-v+o(1),&v>0,\\1-u+3v+o(1),&v<0.\end{cases}
+\]
+Indeed for $v>0$, $F=1+o(1)$; for $v<0$, $F=z^4(1+o(1))$. In both cases $y$ is nonzero and the swapped point belongs to the first tube whenever the limiting reflected coordinates are interior. Taking a maximizing point of $S_t(u,v)$, exchanging $x,y$, and using the Lipschitz bound for the envelope gives $U(u,v)\le U(R_\pm(u,v))$, where
+\[
+ R_+(u,v)=(1-u-v,v),\qquad R_-(u,v)=(1-u+3v,v).
+\]
+Each is an involution; reverse the argument for equality. By continuity $h(u):=U(u,0)$ is symmetric about $u=1/2$. By \eqref{eq:avgdet} and Lemma~\ref{lem:nonflat}, subtracting an affine function if necessary, $h$ is strictly convex on its interval. In particular for $u>1/2$ every $p\in\partial h(u)$ is strictly positive. We emphasize that strict convexity on this particular line follows here from the two-dimensional non-flattening proof, not a higher-dimensional strict-convexity assumption.
+
+Fix $u>1/2$ with both it and $\bar u=1-u$ interior. For $p\in\partial h(u)$ write the fibre of the subdifferential of $U$ at $(u,0)$ over $p$ as
+\[
+ \{q:(p,q)\in\partial U(u,0)\}=[q^-_u(p),q^+_u(p)].
+\]
+It is a nonempty finite closed interval. The projection property of convex subgradients under restriction to an interior affine subspace follows, for example, by extending a supporting linear functional dominated by the sublinear directional derivative. To see the endpoints, the supporting-plane condition only on $v\ge0$ near $(u,0)$ is $q\le q^+_u(p)$; on $v\le0$ it is $q\ge q^-_u(p)$. The conditions can be checked locally, because convexity extends any local supporting inequality along straight segments in its domain. Their intersection is the full interval; nonemptiness also shows these are its actual endpoints.
+
+Under $R_+$ the supporting covector $(p,q)$ is sent to $(-p,q-p)$, while under $R_-$ it is sent to $(-p,q+3p)$. The one-sided equalities for $U$ proved above therefore give
+\[
+ q^+_{\bar u}(-p)=q^+_u(p)-p,\qquad q^-_{\bar u}(-p)=q^-_u(p)+3p.
+\]
+The interval length at $\bar u$ is nonnegative. Consequently
+\begin{equation}\label{eq:jumpcompact}
+ q^+_u(p)-q^-_u(p)\ge4p\qquad(p\in\partial h(u),\ u>1/2).
+\end{equation}
+On any nontrivial compact $I\Subset(1/2,3/4)$, the tangential subgradient image $P_I=\bigcup_{u\in I}\partial h(u)$ is an interval of positive length, bounded away from zero. This follows from strict convexity, monotonicity of the one-dimensional subgradient, and the positive secant slope from $1/2$. The compact subgradient image $\partial U(I\times\{0\})$ has vertical sections of length at least $4p$ at every $p\in P_I$, by \eqref{eq:jumpcompact}. Fubini and the definition of Alexandrov measure now give
+\[
+ \MA_\R(U)(I\times\{0\})=\mathcal L^2(\partial U(I\times\{0\}))\ge\int_{P_I}4p\,dp>0.
+\]
+This proves the assertion. No claim about the global real affine structure, or about the regularity of this limit on the wall, is needed.
+\end{proof}
+
+The shear in this proof is the actual change of tropical coordinates between small-resolution charts, not an arbitrary change of variables in a fixed real Monge--Amp\`ere equation. The measure of a wall in the unadapted affine coordinates need not be the real Monge--Amp\`ere measure in the adapted affine structure. The result is consistent with the known strong comparison property for the barycentric retraction of the Fermat family \cite{Pille}.
+
+\section{Explicit periodic local Ricci--flat model}\label{sec:local}
+We give an independent local construction, to distinguish the obstruction from the choice of compact degeneration. The harmonic kernel is of the familiar periodic monopole type used in the Gibbons--Hawking and Ooguri--Vafa metrics (see \cite{GrossWilson,Chan}). Partial Legendre constructions from harmonic functions, including logarithmic poles, also appear in \cite{WangWang}. We do not claim a new hyperk\"ahler ansatz. The point here is the combination of uniform bounds, exact smooth complex Monge--Amp\`ere density, exponential metric escape, and singular real wall mass in a logarithmic periodic tube.
+
+\begin{theorem}[Local obstruction]\label{thm:local}
+For all sufficiently small $a>0$ the complex cylinder $\calC_a((-3,3)\times(-1,1))$ carries smooth strictly plurisubharmonic potentials $u_a$ with the following properties:
+\begin{enumerate}[label=(\roman*)]
+\item $\|u_a\|_{L^\infty}\le C$ and $\det H_{u_a}=1/16$; in particular the associated K\"ahler metrics are Ricci-flat and have zero symplectic periods on angular tori.
+\item Their intrinsic diameters are bounded uniformly. On compact real subdomains separated from the wall $x=0$, the Hessians are uniformly comparable to the Euclidean metric, with uniform higher derivative bounds on the periodic lift.
+\item With $(\xi,x)$ denoting the real coordinates, a fixed nested pair of interior boxes $D_0\Subset D_1$ has intrinsic escape distance from some point of $\calC_a(D_0)$ to the complement of $\calC_a(D_1)$ at most $Ca\exp(-1/(4a))$.
+\item Along a subsequence the angular maxima and means converge locally uniformly to a convex $U$ with $\det D^2U=1$ off $x=0$. Its Alexandrov Monge--Amp\`ere measure charges every nontrivial compact interval of $\{(\xi,0):-3<\xi<0\}$.
+\end{enumerate}
+Products with flat quadratic potentials give analogous obstructions in all complex dimensions $n\ge2$.
+\end{theorem}
+
+\begin{proof}
+Write $w=\xi+i\eta$, $z=x+iy$, both imaginary variables of period $P=2\pi a$. Introduce a real variable $s$, initially with $|s|<2$, $|x|<2$, and omit the slit $z=0\bmod iP$, $s\le0$. Put
+\[
+ r_k=\sqrt{x^2+(y-kP)^2},\quad R_k=\sqrt{s^2+r_k^2},\quad R=\sqrt{s^2+x^2},\quad \kappa_a=B+\pi^{-1}\log(1/a),
+\]
+where $B$ is a fixed large constant chosen below. For $z\not\equiv0$ define
+\begin{align}
+ H_a(s,z)={}&\kappa_a s+a\log|2\sinh(z/(2a))|+a\operatorname{arsinh}(s/r_0)\notag\\
+ &+a\sum_{k\ne0}\left(\operatorname{arsinh}(s/r_k)-\frac{s}{|k|P}\right).\label{eq:H}
+\end{align}
+The sum and its derivatives converge locally for fixed $a$, by Taylor expansion of the far terms (after subtraction the terms are $O(|k|^{-2})$ on compact subsets). Each term is harmonic in $(s,x,y)$ away from its axis: $\operatorname{arsinh}(s/r)=\log(s+\sqrt{s^2+r^2})-\log r$, and the two logarithms are harmonic there. The first assertion follows directly by differentiating in cylindrical coordinates. The other terms are harmonic as well. Periodicity follows by reindexing the symmetrically truncated sum; the difference from shifting its boundary terms tends to zero. At $z=0$, $s>0$, the $k=0$ terms combine into
+\[
+ a\log(s+\sqrt{s^2+|z|^2})+a\log(|2\sinh(z/(2a))|/|z|),
+\]
+which is smooth and harmonic there, the second quotient being the modulus of a nonvanishing holomorphic function near zero. Thus $H_a$ is smooth harmonic on the slit domain, periodic in $y$.
+
+Its $s$ derivative is
+\begin{equation}\label{eq:V}
+ V_a=\kappa_a+\frac a{R_0}+a\sum_{k\ne0}\left(\frac1{R_k}-\frac1{|k|P}\right).
+\end{equation}
+Take a fundamental period $|y|\le P/2$. Uniformly for $|s|,|x|\le2$ away from the poles,
+\begin{equation}\label{eq:Vbound}
+ V_a=B+\frac1\pi\log\frac1{a+R/(2\pi)}+\frac a{R_0}+O(1).
+\end{equation}
+For completeness, after dividing all lengths by $P$, the regularized series over $k\ne0$ is
+\[
+ \sum_{k\ne0}\left((b^2+(\theta-k)^2)^{-1/2}-|k|^{-1}\right),\quad b=R/P,\quad |\theta|\le1/2.
+\]
+Replacing $\theta$ by zero costs a uniformly bounded error, since the derivatives are bounded by $C|k|^{-2}$. For $b\le1$ the series at zero is bounded. For $b\ge1$, the positive part of the sum of reciprocal square roots for $1\le |k|\le b$ is bounded by $2$, while the subtracted harmonic sum is $-2\log b+O(1)$. The remainder has absolute sum at most $C\sum_{|k|>b}b^2|k|^{-3}\le C$. The result is $-2\log(1+b)+O(1)$, giving \eqref{eq:Vbound}. Consequently $V_a\ge1+a/R_0$ for $B$ sufficiently large. The remainder $L_a=V_a-B-a/R_0$ is bounded below by $-C$, and for $s\ne0$ is bounded above by $C+C\log_+(1/|s|)$, uniformly in $a,z$. These constants are independent of $B$.
+
+We next check the range of the Legendre coordinate. For $z\ne0$ we have
+\[
+ H_a(0,z)=h_a(z)=a\log|2\sinh(z/(2a))|\le |x|/2+Ca.
+\]
+For $0<s\le1$,
+\begin{equation}\label{eq:Hcombine}
+ H_a(s,z)=Bs+h_a(z)+a\operatorname{arsinh}(s/r_0)+\int_0^s L_a(\sigma,z)\,d\sigma.
+\end{equation}
+In the fundamental period one has $c r_0/a\le |2\sinh(z/(2a))|\le C(r_0/a)e^{|x|/(2a)}$. This follows from the identity for its squared modulus in terms of $\sinh^2(x/(2a))$ and $\sin^2(y/(2a))$. The middle two terms of \eqref{eq:Hcombine} are therefore bounded at $s=1$, uniformly for $|x|\le2$, also at $z=0$ by continuity. The integral of $L_a$ is bounded uniformly by the logarithmic bound. Thus $H_a(1,z)=B+O(1)$ uniformly. Similarly $H_a(-1,z)\le h_a(z)-(B-C)$ for $z\ne0$. Increase $B$ once and for all so that $H_a(1,z)>3$ and $H_a(-1,z)<-3$. On the slit axis $z=0$, the smooth positive-$s$ formula gives $H_a(s,0)\to-\infty$ as $s\downarrow0$ for each fixed $a$. Since $V_a>0$, the equation
+\begin{equation}\label{eq:inverse}
+ \xi=H_a(s,z)
+\end{equation}
+has a unique solution $s_a(\xi,z)\in(-1,1)$ for $|\xi|<3$, $|x|<1$ and all $y$; at $z=0$ it is positive. It is smooth and periodic by the implicit function theorem, including at $z=0$.
+
+To take the partial Legendre transform, first construct a harmonic primitive of $H_a$. On the compact cylinder $[-2,2]\times(\R/P\mathbb Z)$ solve the Dirichlet problem
+\[
+ \Delta_{x,y} b_a=-V_a(1,z),\qquad b_a|_{x=\pm2}=0.
+\]
+The source is smooth and uniformly bounded by \eqref{eq:Vbound}; existence is ordinary linear elliptic Dirichlet theory for each fixed $a$. The quadratic barrier and maximum principle give $0\le b_a\le C(4-x^2)/2$. Define on the slit domain
+\[
+ v_a(s,z)=b_a(z)+\int_1^s H_a(\sigma,z)\,d\sigma.
+\]
+The integration interval does not meet the slit when $z=0$, $s>0$. Harmonicity of $H_a$ gives $v_{ss}=V_a$ and $\Delta_{x,y}v_a=-V_a(1,z)-\int_1^s\partial_\sigma^2H_a\,d\sigma=-V_a(s,z)$. This primitive is smooth, periodic, harmonic in $(s,x,y)$, and strictly convex in $s$. Its partial Legendre transform is
+\begin{equation}\label{eq:leg}
+ u_a(w,z)=\xi s_a(\xi,z)-v_a(s_a(\xi,z),z).
+\end{equation}
+It is smooth periodic in the imaginary coordinates, independent of $\eta$. It is bounded uniformly: $|\xi|<3$, $|s_a|<1$, $b_a$ is bounded, and on the integration interval from $s_a$ to $1$ the monotone function $H_a$ lies between $\xi$ and the uniformly bounded $H_a(1,z)$.
+
+Subscripts in the next computation denote derivatives, and on the right all quantities are evaluated at $(s_a,z)$. Differentiating \eqref{eq:inverse} and \eqref{eq:leg} gives
+\[
+ H_{u_a}=
+ \begin{pmatrix}
+  (4V_a)^{-1}&-H_{a,\bar z}/(2V_a)\\
+  -H_{a,z}/(2V_a)& V_a/4+|H_{a,z}|^2/V_a
+ \end{pmatrix}.
+\]
+Here the bottom-right term uses $v_{z\bar z}=-V_a/4$; differentiating the Legendre transform cancels the terms with $v_s=\xi$. The matrix is positive definite with determinant exactly $1/16$. This proves the smooth Ricci-flat equation. Its K\"ahler form is globally $\ddc u_a$ on the tube, so its periods on angular tori vanish. Its total volume on a fixed real box is a fixed constant times $a^2$ and the normalized density is exactly constant.
+
+On compact real subdomains with $|x|\ge\delta_0>0$, the preceding formulas give uniform bounds for $H_a$ on the relevant $s$ intervals enlarged slightly (use the bounds for $h_a,V_a$ and integrate from zero). They give upper and lower bounds for $V_a$, and the harmonic interior derivative estimates on fixed balls of the universal cover give all derivative bounds. The source $V_a(1,z)$ of the Dirichlet problem also has uniform derivatives on compact subdomains, by the same interior estimates with $s$ bounded away from zero. Boundedness of $b_a$ and ordinary local Poisson estimates then bound its derivatives. The implicit-function theorem with $V_a\ge1$ and these derivative bounds proves the stated off-wall estimates for $u_a$ and its metric.
+
+We check diameter without assuming a wall ellipticity bound. By \eqref{eq:Hcombine} and the displayed bound on $|2\sinh|/r_0$, for $0<s\le1$, $|x|\le1$,
+\[
+ H_a(s,z)\le \tfrac12+Ca\log(1/a)+Bs+Cs(1+|\log s|)+Ca.
+\]
+Choose a fixed small $s_*>0$ so that the right hand side at $s_*$ is less than $2$ for small $a$. Hence $s_a(2,z)\ge s_*$. On a fixed neighborhood of the positive-$s$ interval $[s_*,1]$, $H_a$ is bounded uniformly even at $z=0$, by \eqref{eq:Hcombine}, the quotient bounds and the integrable logarithmic bound. Interior harmonic estimates in the universal cover give uniform bounds on $V_a,H_{a,z}$ there. The metric on the slice $\xi=2$ is thus uniformly comparable to the Euclidean metric, including up to $|x|=1$ by using a slightly larger $x$ range. At every point $g_{\xi\xi}=1/(2V_a)\le1/2$. Connect any two points by first moving only in $\xi$ to this slice, then along the slice (whose coordinate diameter is bounded), and then in $\xi$ again. This proves a uniform intrinsic diameter bound, although the cylinder is not complete.
+
+For the escape estimate take $z=0$. Formula \eqref{eq:H} there reads
+\[
+ H_a(s,0)=\kappa_a s+a\log(2s/a)+a\sum_{k\ne0}\left(\operatorname{arsinh}(s/(|k|P))-s/(|k|P)\right),\qquad s>0.
+\]
+For $0<s\le a$ the absolute value of the last term is at most $Ca(s/a)^3$, by the cubic Taylor remainder and the summability of $|k|^{-3}$. Since $H_a(a,0)>0$ for small $a$, whenever $\xi\le-1/2$, the inverse satisfies $0<s_a\le a$ and
+\[
+ s_a/a\le C e^{\xi/a},\qquad g_{\xi\xi}=1/(2V_a)\le s_a/(2a)\le Ce^{\xi/a}.
+\]
+The first inequality uses $\kappa_a s\ge0$ in the equation for $H_a$, and the second uses \eqref{eq:Vbound}. Take
+\[
+ D_0=(-7/4,-5/4)\times(-1/4,1/4),\qquad D_1=(-2,-1/2)\times(-1/2,1/2).
+\] The path from $(\xi,z,\eta)=(-3/2,0,0)$ to $(-1/2,0,0)$ exits $\calC_a(D_1)$ and has length at most
+\[
+ C\int_{-3/2}^{-1/2}e^{\xi/(2a)}\,d\xi\le Ca e^{-1/(4a)}.
+\]
+This proves (iii) without using a compact-manifold volume comparison.
+
+It remains to compute the real limiting wall mass. Away from $R=0$, differentiating the convergent series \eqref{eq:V} gives
+\[
+ \partial_s V_a=-a\sum_{k\in\mathbb Z}\frac{s}{R_k^3}\longrightarrow-\frac{s}{\pi R^2},\qquad
+ \partial_x V_a\longrightarrow-\frac{x}{\pi R^2},\qquad \partial_y V_a\longrightarrow0.
+\]
+These limits are Riemann sums of integrable functions, uniformly on compact subsets with $R>0$: the mesh is $P$, $a/P=1/(2\pi)$, and $\int_\R(R^2+y^2)^{-3/2}\,dy=2/R^2$. The differentiated expression for $V_a$ extends across the slit away from the point poles, so this computation also applies for negative $s$. Extracting a subsequence with $V_a(1,0)$ convergent and integrating the gradients on the connected punctured $(s,x)$ region gives
+\[
+ V_0(s,x)=B_0-\pi^{-1}\log\sqrt{s^2+x^2}.
+\]
+It is positive, bounded below by $1$ on the relevant region, and the convergence is smooth away from $R=0$ (by harmonic estimates). The bounded $b_a$ converge after a further subsequence smoothly on the interior to $b_0(x)$ with $b_0''=-V_0(1,x)$: use the derivative bounds for the source, the Poisson estimates on the lift and the shrinking period to see that the limit is independent of $y$. For fixed $x\ne0$, $h_a\to |x|/2$, and integration gives the limits
+\[
+ H_0(s,x)=|x|/2+\int_0^s V_0(\sigma,x)\,d\sigma,\qquad
+ v_0(s,x)=b_0(x)+\int_1^s H_0(\sigma,x)\,d\sigma.
+\]
+They extend continuously to $x=0$ by the integrable bound for the logarithm, since $\sqrt{\sigma^2+x^2}\ge|\sigma|$. In particular $H_0(0,0)=0$. The map $s\mapsto H_0(s,x)$ is strictly increasing, and its range on $(-1,1)$ contains $(-3,3)$ by the uniform endpoint bounds and continuity from $x\ne0$. Its inverse $s_0(\xi,x)$ is continuous, and the candidate limiting Legendre transform is $U(\xi,x)=\xi s_0-v_0(s_0,x)$. The angular envelopes and means are uniformly bounded convex functions by Lemma~\ref{lem:concentration}; on compact subdomains they have common locally uniform subsequential limits. These limits must agree with $U$ off the wall by the smooth estimates and formulas just proved, hence everywhere by continuity. The smooth convergence off the wall and the complex determinant equation give $\det D^2U=1$ there.
+
+For $x\ne0$ one has
+\[
+ \partial_x H_0(s,x)=\tfrac12\operatorname{sgn}x-\pi^{-1}\int_0^s\frac{x}{\sigma^2+x^2}\,d\sigma.
+\]
+Its absolute value is at most $1$. For each $s<0$ the difference of its one-sided limits at zero is $2$, while for $s>0$ it is zero. Bounded convergence in the integral defining $v_0$ gives $v_{0,x}^+-v_{0,x}^-=2s$ for $s<0$ and zero for $s\ge0$. The derivative of the Legendre transform in $x$ is $-v_{0,x}(s_0,x)$ away from the wall. When $\xi<0$, $s_0(\xi,0)<0$, so continuity of the inverse and the integral formula for $v_{0,x}$ give
+\[
+ U_x^+(\xi,0)-U_x^-(\xi,0)=-2s_0(\xi,0)>0,\qquad U_\xi(\xi,0)=s_0(\xi,0).
+\]
+The first identity uses bounded convergence also for the moving integration endpoint; the second follows by differentiating the one-dimensional Legendre transform on the wall, since $H_0$ is continuous strictly increasing. Convexity therefore gives at each such point a subgradient interval over its unique tangential derivative $p=s_0(\xi,0)$, of length $-2p$ in the $x$-covector direction. More explicitly, the tangent derivative fixes the first component of every supporting covector and the two normal one-sided derivatives are the extrema of its second component. For a nontrivial compact interval $I\Subset(-3,0)$, $s_0(I,0)$ is a negative interval of positive length. Thus the Alexandrov mass is
+\[
+ \MA_\R(U)(I\times\{0\})=\int_{s_0(I,0)}(-2p)\,dp>0.
+\]
+This proves (iv). In higher dimensions add $\frac12\sum_{j=3}^n(\Re z_j)^2$ on fixed boxes with the same imaginary periods. The product Hessian has constant determinant and the escape path is unchanged. The singular real measure is the product of the indicated wall mass with Lebesgue measure in the additional directions.
+\end{proof}
+
+\begin{remark}
+The harmonic potential above has a slit, but the transformed K\"ahler potential is smooth on the entire logarithmic tube, including all angles over $x=0$. The slit is outside the inverse-coordinate domain at $z=0$. This distinction is needed: merely exhibiting a singular solution on the wall would not disprove the proposed estimate for smooth Ricci-flat metrics. The compact obstruction in Theorem~\ref{thm:main} is independent of this local construction.
+\end{remark}
+
+\section{Consequences for the strong SYZ proof strategy}
+The obstruction concerns the uniform infimum over all angles of the metric depth of a fixed logarithmic subcollar. It applies even when the total volume of large angular defects tends to zero faster than any power of $a$. It is stronger than the statement that a particular method of estimating this infimum fails.
+
+Here are the precise consequences for the analytic approaches motivating the note.
+
+\begin{itemize}
+\item A logarithmic real coordinate is harmonic for a K\"ahler metric in its domain of definition. The Ricci-nonnegative interior harmonic gradient estimate for that coordinate on a contained geodesic ball of radius $r$ bounds the gradient by $C/r$ times its oscillation. Using the actual stopping-time radius (distance to the chart boundary) avoids circularity, but supplies no lower bound for that radius. Theorem~\ref{thm:main} rules out a general improvement giving \eqref{eq:target} for such charts.
+\item A global extension or harmonic replacement of a logarithmic coordinate cannot be presumed to agree with it with a uniform error across all angular fibres. The cancellation rectangles in Theorem~\ref{thm:two} impose contradictory independent real-coordinate labels on the same points. In particular, a purported global separation estimate yielding subexponential depth for both collars in that theorem would contradict its conclusion.
+\item Replacing a uniform potential estimate by convergence in measure does not by itself transmit the real Monge--Amp\`ere equation across the wall. Lemma~\ref{lem:concentration} already gives exponential concentration, but Theorems~\ref{thm:singcompact} and \ref{thm:local} show that the limiting convex envelope can carry singular real wall mass. No unrestricted Bedford--Taylor continuity argument can convert that concentration alone to the desired real equation on the periodic lifts. The requisite uniform local convergence or suitable capacity control would require further input.
+\end{itemize}
+
+The correct remaining problem is \emph{metric-adapted} chart selection. The metric SYZ results for the Fermat family \cite{LiFermat} already use changes of affine coordinates across branch cuts. Pille-Schneider \cite{Pille} constructs an adapted barycentric non-Archimedean retraction for this family and proves the strong comparison property for the symmetric polarization. Nicaise--Xu--Yu \cite{NXY}, Mazzon--Pille-Schneider \cite{MPS} and Yamamoto \cite{Yamamoto} establish substantial non-Archimedean toroidal and tropical-contraction geometry. Their results do not assert that every algebraically regular model ordering is metric-adapted. We do not claim that model dependence, the presence of branch cuts, or the harmonic kernel of Section~\ref{sec:local} is new.
+
+The additional statements established here are the explicit exponential \emph{ambient Ricci-flat distance} obstruction, its rectangular cancellation criterion, and the positive singular real wall mass bound in the unadapted quartic chart. They are quantitative consequences of cancellation, not merely descriptions of two different piecewise-affine structures. A literature search through 12 December 2026 did not establish priority for these formulations; independent expert review and a more exhaustive comparison are required before any claim of research novelty.
+
+For general degenerations the canonical-basis and hybrid-potential results of \cite{LiHybrid,LiVI,BlumLiu} provide a natural route to a better problem: select logarithmic or more general toroidal collars for which the limiting non-Archimedean potential is constant along the retraction fibres, and control the topology of the excluded set. Li's metric SYZ result gives the regular fibrations on asymptotically large-measure sets, not the singular-fibre construction and continuous global quotient asked for here. In particular the following implications remain unproved in this note:
+\[
+ \begin{gathered}
+ \text{global canonical-basis data}\quad\Longrightarrow\quad
+ \text{compatible metric-adapted regular collars across faces},\\
+ \text{compatible regular collars}\quad\Longrightarrow\quad
+ \text{a global continuous special Lagrangian quotient}.
+ \end{gathered}
+\]
+On genuinely adapted collars one can still ask for subexponential depth, or instead seek uniform potential transmission directly. Neither is contradicted by Theorem~\ref{thm:main}. What must be removed is the stronger hypothesis that it holds indiscriminately for common toroidal collars of regular models. Establishing which branch cuts and retractions to choose using the polarization and the limiting potential is the next unresolved step. The singular supports and their possible intersections require a separate geometric argument.
+
+\paragraph{AI assistance and scope.} This research note, including the proof development, literature checks, typesetting and internal mathematical review, was generated with substantial assistance from ChatGPT (GPT-6.2) in regular Chat. No independent human expert verification is claimed. The contact addresses on the title page are the supplied research contacts; no authorship or affiliation beyond those contacts is asserted. This working paper is open for verification and it neither proves nor disproves the strong SYZ conjecture itself.
+
+\begin{thebibliography}{99}
+\bibitem{BlumLiu} H. Blum and Y. Liu, \emph{Valuative independence for Calabi--Yau varieties}, arXiv:2604.27890v2 (25 November 2026). \url{https://arxiv.org/abs/2604.27890v2}.
+\bibitem{Chan} K. Chan, \emph{The Ooguri--Vafa metric, holomorphic discs and wall-crossing}, Math. Res. Lett. \textbf{17} (2010), 401--414. \url{https://arxiv.org/abs/0909.3608}.
+\bibitem{GrossWilson} M. Gross and P. M. H. Wilson, \emph{Large complex structure limits of K3 surfaces}, J. Differential Geom. \textbf{55} (2000), 475--546. \url{https://arxiv.org/abs/math/0008018}.
+\bibitem{LiFermat} Y. Li, \emph{SYZ conjecture for Calabi--Yau hypersurfaces in the Fermat family}, Acta Math. \textbf{229} (2022), 1--53. The numbered results cited here refer to arXiv:1912.02360v1. \url{https://arxiv.org/abs/1912.02360}.
+\bibitem{LiHybrid} Y. Li, \emph{Degeneration of Calabi--Yau metrics and canonical basis}, arXiv:2505.11087 (2025). \url{https://arxiv.org/abs/2505.11087}.
+\bibitem{LiVI} Y. Li, \emph{Valuative independence and metric SYZ conjecture}, arXiv:2605.00516 (2026). \url{https://arxiv.org/abs/2605.00516}.
+\bibitem{LiSchoen} P. Li and R. Schoen, \emph{$L^p$ and mean value properties of subharmonic functions on Riemannian manifolds}, Acta Math. \textbf{153} (1984), 279--301.
+\bibitem{LiTosatti} Y. Li and V. Tosatti, \emph{Diameter bounds for degenerating Calabi--Yau metrics}, J. Differential Geom. \textbf{127} (2024), 603--614. \url{https://arxiv.org/abs/2006.13068}.
+\bibitem{MPS} E. Mazzon and L. Pille-Schneider, \emph{Toric geometry and integral affine structures in non-archimedean mirror symmetry}, arXiv:2110.04223v2 (2023). \url{https://arxiv.org/abs/2110.04223v2}.
+\bibitem{NXY} J. Nicaise, C. Xu and T. Y. Yu, \emph{The non-archimedean SYZ fibration}, Compos. Math. \textbf{155} (2019), 953--972. \url{https://arxiv.org/abs/1802.00287}.
+\bibitem{Pille} L. Pille-Schneider, \emph{Hybrid toric varieties and the non-archimedean SYZ fibration on Calabi--Yau hypersurfaces}, arXiv:2210.05578v2 (2025); published in Algebraic Geometry (2026). The theorem and corollary numbering used here is that of v2. \url{https://arxiv.org/abs/2210.05578v2}.
+\bibitem{SaloffCoste} L. Saloff-Coste, \emph{Aspects of Sobolev-Type Inequalities}, London Math. Soc. Lecture Note Ser. 289, Cambridge Univ. Press, 2002.
+\bibitem{Steenbrink} J. H. M. Steenbrink, \emph{Limits of Hodge structures}, Invent. Math. \textbf{31} (1976), 229--257.
+\bibitem{WangWang} J. Wang and W. Wang, \emph{Singular solutions to the complex Monge--Amp\`ere equation II}, arXiv:2610.28606 (2026). \url{https://arxiv.org/abs/2610.28606}.
+\bibitem{Yamamoto} Y. Yamamoto, \emph{Non-archimedean SYZ fibrations via tropical contractions}, arXiv:2404.04972v2 (19 June 2026). \url{https://arxiv.org/abs/2404.04972v2}.
+\end{thebibliography}
+\end{document}
