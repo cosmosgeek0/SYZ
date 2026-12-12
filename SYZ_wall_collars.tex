@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Holomorphic wall collars and angular concentration in maximally degenerating Calabi--Yau metrics},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\MA}{\operatorname{MA}}
+\newcommand{\vol}{\operatorname{Vol}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ddc}{\sqrt{-1}\,\partial\bar\partial}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks[2]
+\title{Holomorphic wall collars and angular concentration\\in maximally degenerating Calabi--Yau metrics}
+\author{\small\texttt{admin@cosmosgeek.org}\qquad\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate the missing metric estimates at codimension-one faces of the essential skeleton, rather than the already established large-measure metric SYZ statement. Under the regular rational-stratum hypotheses of a reduced minimal dlt model, we give a convergent analytic toroidal neighborhood construction, based on Grauert contraction and coherent analytic comparison. In the resulting common logarithmic tube, bounded plurisubharmonic potentials have angular maximum minus angular mean of order $a=|\log|t||^{-1}$. Their downward angular deficit has an exponential volume tail at scale $a$. For a Ricci-flat metric with almost angular-invariant volume density, a mean-value argument bounds the deficit at a point by $Ca(1+\log(D/r))$ plus the density error, where $r$ is its available intrinsic metric depth and $D$ is a diameter bound. Thus subexponential intrinsic depth on a fixed smaller tube suffices for the uniform potential convergence that is missing at walls. Independently, a comparison principle transmits small angular boundary oscillation into a tube. With the known interior convergence on a dense good subset, either transmission mechanism gives the real Monge--Amp\`ere equation across the wall and ellipticity at its regular points. We also quantify the fibre-scale mass threshold for a buffer-coverage argument. We do not prove the required depth or boundary condition for an arbitrary wall, nor construct singular special Lagrangian fibres. The note is a local research reduction; novelty of its components and priority of the combination have not been independently established.
+\end{abstract}
+
+\section{Question, scope, and conventions}
+The metric SYZ theorem asserts the existence, for every sufficiently small nonzero parameter, of special Lagrangian torus fibrations on regions of arbitrarily large normalized Ricci-flat volume. Li's weak comparison theorem \cite{LiVI}, together with Blum--Liu's valuative-independence result \cite{BL}, supplies this statement. We do not claim it as a new result. The stronger question pursued here is a global, compatible special Lagrangian fibration with controlled exceptional fibres; its regular leaves should extend over neighboring maximal cells wherever the limiting affine geometry is regular. In particular, measure convergence on the interiors of maximal cells does not by itself supply an overlap in which local regular fibrations can be compared. Li explicitly raises the issue of a real Monge--Amp\`ere structure outside a Hausdorff codimension-two set \cite[Section 4.1]{LiVI}.
+
+The local input of this note is an actual analytic degeneration near a regular rational stratum. It is important to distinguish this from a merely formal degeneration. Nicaise--Xu--Yu \cite[Theorems 4.5 and 6.1, Proposition 5.4]{NXY} supply the corresponding simple-normal-crossing and formal toroidal description for the reduced good minimal dlt setting. The analytic model must exist for the arguments below. We do not assert that every punctured-disc family admits a reduced analytic minimal model under arbitrary hypotheses. We allow a fixed finite base change and local modifications at the central fibre whenever the stated model hypotheses hold. The smooth fibres are unchanged by the endpoint blowups. All subsequent limits refer to the resulting parameter, and are uniform for all sufficiently small nonzero values of it, not just a chosen ray or sequence.
+
+Let $n\geq2$, $T=\log |t|^{-1}$, and $a=T^{-1}$. We use complex logarithmic coordinates $z=x+iy$ with imaginary periods $2\pi a\Z^n$. For a real domain $D\subset\R^n$, write
+\[
+\calC_a(D)=D+i(\R^n/2\pi a\Z^n),\qquad d\bar\theta=(2\pi)^{-n}d\theta,
+\quad y=a\theta.
+\]
+The flat coordinate volume in the quotient is $dx\,dy=(2\pi a)^n dx\,d\bar\theta$. The parameter $a$ is a coordinate scale, and is a metric fibre scale only after the appropriate ellipticity estimate has been proved. We set $H_u=(u_{i\bar j})$ in the $z$ coordinates and use $\omega=\ddc u$. Fixed convention-dependent factors in the associated Riemannian metric, volume and Laplacian will be absorbed into constants. The notation $K\Subset D$ indicates a compact subset of $D$. Constants can depend on the indicated compact subdomains, the dimension and uniform bounds, but not on $t$.
+
+\section{A convergent toroidal neighborhood}
+\begin{theorem}[Analytic regular-stratum model]\label{thm:chart}
+Let $M$ be a complex analytic manifold of dimension $n+1$ near a compact curve $C\simeq\PP^1$. Let $t$ be holomorphic and let its zero divisor be simple normal crossing in support near $C$. Suppose $C$ is the transverse complete intersection of $D_1,\ldots,D_n$, each of multiplicity one in $\operatorname{div}(t)$; precisely two endpoint branches meet $C$ transversely at distinct points, with positive multiplicities $N_0,N_\infty$. After finitely many blowups at endpoint strata there are analytic germs of divisors $D_0,D_\infty$ at the respective ends and positive integers $b_j$ such that the germ of $M$ along $C$, with its marked divisor and parameter $t$, is biholomorphic to the germ of the zero section of
+\[
+E=\bigoplus_{j=1}^n\calO_{\PP^1}(-b_j).
+\]
+In the two bundle charts the functions obey
+\begin{align}
+ t&=s^{N_0}\prod_{j=1}^n w_j,&
+ t&=(s')^{N_\infty}\prod_{j=1}^n w'_j,\label{eq:tmodel}\\
+ s'&=s^{-1},& w'_j&=s^{b_j}w_j,\quad
+ \sum_j b_j=N_0+N_\infty.\label{eq:trans}
+\end{align}
+Here $N_0,N_\infty$ denote the endpoint multiplicities after modification. The isomorphism is an analytic germ isomorphism, not just a formal one.
+\end{theorem}
+
+\begin{lemma}[Triviality near a negative curve]\label{lem:triv}
+Let $C\simeq\PP^1$ be embedded in a complex manifold, with normal bundle $\bigoplus_{j=1}^n\calO(-b_j)$, all $b_j>0$. Every holomorphic line bundle $L$ defined near $C$ with $L|_C\simeq\calO_C$ is trivial on some analytic neighborhood of $C$.
+\end{lemma}
+\begin{proof}
+By Grauert's contraction theorem \cite{Grauert}, there is a neighborhood $U$ and a proper holomorphic map $p:U\to V$ which contracts $C$ to a point $v$ and is a biholomorphism away from $C$. We may shrink $V$ around $v$. Let $I$ be the ideal sheaf of the reduced curve. Its conormal powers satisfy
+\[
+I^k/I^{k+1}\simeq \operatorname{Sym}^kN_{C/U}^{*}.
+\]
+Each summand of the right hand side has nonnegative degree. In particular,
+$H^1(C,L|_C\otimes I^k/I^{k+1})=0$ for all $k\geq 0$.
+The exact sequence of successive quotients shows that every section of $L/I^kL$ extends to a section of $L/I^{k+1}L$. Starting with a nowhere-zero section on $C$, choose compatible sections on all infinitesimal neighborhoods.
+
+To obtain an actual section, rather than assert convergence of these choices, put $J=\mathfrak m_v\calO_U$. The ideals $I$ and $J$ define the same reduced set near $C$; by the analytic Nullstellensatz and compactness of $C$, their powers are cofinal after shrinking. Indeed $J\subset I$ and $I^k\subset J$ near $C$ for some fixed $k$. The analytic theorem on formal functions (Grauert's comparison theorem \cite[Theorem 19.59]{Riem}) identifies
+\[
+\widehat{(p_*L)_v}\simeq\varprojlim_m H^0(C,L/J^mL)
+\simeq\varprojlim_m H^0(C,L/I^mL).
+\]
+Here cohomology of an infinitesimal neighborhood is taken on its underlying topological space $C$. The direct-image stalk is a finite module by proper coherent direct image. The compatible sections give an element of its completion whose restriction to $C$ is nowhere zero. The restriction map from $(p_*L)_v$ annihilates $\mathfrak m_v(p_*L)_v$ and therefore factors through reduction modulo $\mathfrak m_v$. For a finite module over the local analytic ring, this reduction is unchanged by completion. Consequently there is an actual germ of a section of $p_*L$, hence a holomorphic section of $L$ near $C$, with the same restriction. By compactness, it is nowhere zero on a smaller neighborhood. This proves analytic triviality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:chart}]
+The transverse divisors split the normal bundle as $\bigoplus_j\calO(D_j)|_C$. A blowup at an endpoint decreases each $\deg\calO(D_j)|_C$ by one on the strict transform of $C$. This follows from $\pi^*D_j=\widetilde D_j+E_{\rm exc}$ and the single transverse intersection of $E_{\rm exc}$ with the strict transform of $C$. The curve remains isomorphic to $\PP^1$, the through-curve multiplicities remain one, and the new exceptional divisor is the endpoint branch. If the original endpoint branches belonged to one global component, blowing up both endpoints separates the new endpoint divisors. Repeating at the endpoints yields $\deg\calO(D_j)|_C=-b_j<0$ for all $j$.
+
+The principal divisor $N_0D_0+N_\infty D_\infty+\sum_jD_j$ has degree zero on $C$. This gives the sum relation in \eqref{eq:trans}. The restrictions of $\calO(D_0-D_\infty)$ and $\calO(D_j+b_jD_\infty)$ to $C$ have degree zero, hence are trivial. Lemma \ref{lem:triv} provides actual analytic trivializations. Their canonical meromorphic sections give a meromorphic function $s$ with divisor $D_0-D_\infty$ and holomorphic functions $w_j$ with divisors $D_j+b_jD_\infty$. The restriction of $s$ to $C$ has one simple zero and one simple pole, so is a degree-one coordinate. The function $h=t/(s^{N_0}\prod_jw_j)$ has no zero or pole near $C$: its divisor vanishes by the degree relation. On a smooth analytic manifold such a meromorphic function is a holomorphic unit. Replace $w_1$ by $hw_1$; because the multiplicity of $D_1$ is one, this gives exactly the first identity of \eqref{eq:tmodel}. At infinity, $s'=s^{-1}$ and $w'_j=s^{b_j}w_j$ extend holomorphically, with the prescribed coordinate divisors, and give the second identity. The transitions are those of $E$.
+
+The coordinate map into $E$ is a local biholomorphism at every point of $C$ by the simple-normal-crossing condition and the fact that $s|_C$ is a degree-one coordinate. It restricts to an isomorphism on the zero section. After shrinking near the compact curve it is injective: otherwise nonidentical pairs with the same image could be chosen approaching $C$, and subsequences would converge to the same point of $C$, contradicting local injectivity there. The image is open and contains the zero section. This gives the claimed analytic germ isomorphism.
+\end{proof}
+
+\begin{corollary}[Exact common tube]\label{cor:tube}
+At every interior point of the corresponding codimension-one face there is a fixed open real ball $D$ centered at the point such that, for every sufficiently small $t\ne0$, the smooth fibre contains an embedded common holomorphic tube $\calC_a(D)$ crossing both incident cells.
+\end{corollary}
+\begin{proof}
+On $t\ne0$, all coordinates in \eqref{eq:tmodel} are nonzero in either torus chart. Use independent coordinates $q=(s,w_2,\ldots,w_n)$, with $w_1=t s^{-N_0}\prod_{j=2}^n w_j^{-1}$. Write $r=-T^{-1}\log|s|$ and $\ell_j=-T^{-1}\log|w_j|$, so that
+\[
+\ell_1=1-N_0r-\sum_{j=2}^n\ell_j.
+\]
+The face is $r=0$, $\ell_j>0$. Choose a sufficiently small closed ball $\overline D$ in the $n$ independent real coordinates so that, throughout it, all $\ell_j$ and all $\ell_j+b_jr$ are bounded below by a positive constant $c$. For $r\geq0$, use the $s$ chart with $|s|\leq1$, and $|w_j|\leq e^{-cT}$. For $r\leq0$, use the $s'$ chart with $|s'|\leq1$, and $|w'_j|\leq e^{-cT}$. The resulting points lie in the analytic neighborhood of Theorem \ref{thm:chart} for large $T$, uniformly in all phases of $q$. Taking $z=-a\log q$ identifies the entire tube with $\calC_a(D)$. This chart is embedded because the inverse coordinate functions are explicit. In particular any shrinking collar contained in $D$, for example of width $\rho=a^{1/2}$, is geometrically available; $\rho/a\to\infty$.
+\end{proof}
+
+\begin{remark}[What is and is not new in the chart]
+The toric fan, the negative-normal-bundle endpoint modifications and the affine transition are those of Nicaise--Xu--Yu \cite{NXY}. The argument above supplies a direct complex analytic construction of the divisor coordinates on an existing analytic model. It avoids assuming that a particular formal isomorphism converges. It is a consequence of classical analytic contraction and comparison theorems, and we make no priority claim for analytic toroidal linearization itself. A merely formal family is not analytically algebraized by this argument.
+\end{remark}
+
+\section{Volume density and bounded local potentials}
+In addition to the hypotheses of Theorem \ref{thm:chart}, assume that the relative volume form $\Omega_t$ has been normalized by a meromorphic scalar so that $dt/t\wedge\Omega_t$ is a holomorphic, nowhere-zero logarithmic top form for the reduced central divisor near $C$. In the log Calabi--Yau setting this is the local log-canonical generator condition; endpoint blowups of full SNC strata are log crepant. Also assume that the total volume normalization is that of a maximal degeneration, namely $T^{-n}\int i^{n^2}\Omega_t\wedge\overline\Omega_t\to V_\Omega>0$. This follows from the volume asymptotics of Boucksom--Jonsson \cite{BJ} for a maximal degeneration with that log-canonical normalization.
+
+\begin{proposition}[Density across the wall]\label{prop:density}
+On every compact subdomain of the common tube,
+\[
+ d\mu_t=p_t(1+O(e^{-cT}))\,dx\,d\bar\theta,\qquad p_t\longrightarrow p>0,
+\]
+where $\mu_t$ is the normalized Ricci-flat volume of the entire compact fibre. In the normalization $[\omega_t]=a c_1(L_t)$, a local scalar potential satisfies
+\begin{equation}\label{eq:density}
+ \det H_{u_t}=f_t,\qquad f_t=\lambda_t(1+O(e^{-cT})),\qquad\lambda_t\to\lambda>0.
+\end{equation}
+The errors in $f_t/\lambda_t-1$ have exponentially small derivatives of each fixed order on smaller logarithmic subdomains. A slab of width $2\rho$ over a fixed compact tangential patch of positive $(n-1)$-volume has normalized volume comparable to $\rho$, uniformly in moving $\rho$ whenever it lies in the fixed tube.
+\end{proposition}
+\begin{proof}
+The absolute logarithmic form $(dt/t)\wedge d\log q_1\wedge\cdots\wedge d\log q_n$ is a nowhere-zero local log-canonical generator in both charts by \eqref{eq:tmodel}--\eqref{eq:trans}. Therefore on the fibre we can write $\Omega_t=H(s,w)\bigwedge_jd\log q_j$ with $H$ a holomorphic unit near $C$. The coefficient is globally defined on the neighborhood because the displayed logarithmic form transforms by a fixed sign under the change of endpoint coordinates, and the signs can be fixed consistently. Since $C$ is compact connected, $H|_C=H_0\ne0$ is constant. The exponentially small normal coordinates in Corollary \ref{cor:tube} give $H/H_0=1+O(e^{-cT})$, uniformly on a slightly larger compact logarithmic subdomain. Holomorphy and Cauchy's formula on the universal cover give the same estimate for every fixed derivative on smaller subdomains.
+
+The form $i^{n^2}\Omega_t\wedge\overline\Omega_t$ in $x,\theta$ coordinates is a fixed dimensional constant times $T^n|H|^2 dx\,d\bar\theta$. Dividing by the total integral yields the assertion about $\mu_t$. The total volume of $\omega_t$ is a fixed positive constant times $a^n$ because the polarization class has fixed top self-intersection. In $z=x+iy$ coordinates, $dx\,dy=(2\pi a)^n dx\,d\bar\theta$; the Ricci-flat volume equation therefore yields \eqref{eq:density}. The assertion for slabs follows by integration; no weak-limit estimate on moving sets is needed.
+\end{proof}
+
+Suppose the polarization extends as a holomorphic line bundle $\mathcal L$ on the analytic neighborhood, or does so after taking a fixed positive tensor power. Let $d=\deg(\mathcal L|_C)$. Lemma \ref{lem:triv} trivializes $\mathcal L(-dD_\infty)$; hence $\mathcal L$ is trivial on the punctured common tube, using the canonical section of $\calO(dD_\infty)$. In particular the K\"ahler class has zero periods on angular two-tori in this tube. This also supplies a single-valued scalar potential $u_t$ with $\omega_t=\ddc u_t$. For boundedness, one can use a smooth reference metric on $\mathcal L$ and Li's uniform estimate for the rescaled global CY potential \cite{LiSkoda,LiHybrid}. The weight of the above frame relative to the smooth reference is bounded after multiplication by $a$ on the fixed logarithmic domain: its possible zero or pole is a fixed power of the local equation of $D_\infty$, whose normalized logarithm is bounded. The remaining unit has bounded logarithm. Thus $|u_t|\le M$ on compact subdomains. In the analytic results below this boundedness, exactness of the K\"ahler form, and the density assumption will be stated explicitly; no global extension of a polarization is inferred from local topology alone.
+
+\section{Angular concentration without a wall solution}
+\begin{theorem}[Angular concentration on shrinking tubes]\label{thm:angular}
+Let $D\subset\R^n$ be an open convex bounded domain, and $u_a$ smooth plurisubharmonic on $\calC_a(D)$, with uniform local bounds on $|u_a|$ as $a\to0$. Write
+\[
+ S_a(x)=\max_{\theta\in\T^n}u_a(x,a\theta),\quad
+ A_a(x)=\int_{\T^n}u_a(x,a\theta)d\bar\theta,\quad W_a=S_a-u_a\ge0.
+\]
+On every $K\Subset D$ there are constants $c,C>0$ independent of $a$ such that
+\begin{align}
+ 0\le S_a-A_a&\le Ca,\label{eq:mean}\\
+ \int_{K\times\T^n}\exp(cW_a/a)\,dx\,d\bar\theta&\le C.\label{eq:exp}
+\end{align}
+In particular a measure with uniformly bounded density relative to $dx\,d\bar\theta$ on this tube satisfies
+\begin{equation}\label{eq:tail}
+ \mu_a(\{x\in K:W_a>h\})\le C e^{-ch/a}\quad (h\ge0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The angular mean of a psh function is psh. Its angular maximum is also psh: at a center, take a maximizing angular translate, apply the submean inequality to it along each complex line, and bound its values on the line by the angular maximum. The maximum is continuous here by smoothness and compactness of the torus. Both functions are independent of $y$, and consequently are convex in $x$. On a slightly larger compact convex subdomain containing $K$ their uniform bounds give a uniform Lipschitz constant $L$ by elementary convexity. One can equivalently work with finitely many smaller real balls covering $K$.
+
+Fix $x_0\in K$ and choose $y_0$ such that $u_a(x_0+iy_0)=S_a(x_0)$. On the universal cover a ball $B_{Ra}^{2n}(x_0+iy_0)$ with fixed $R>2+2\pi\sqrt n$ is contained in the larger chart for small $a$. The submean inequality gives
+\[
+ \int_{B_{Ra}^{2n}}(S_a(\Re z)-u_a(z))\,dV(z)
+ \le LR a\,\vol(B_{Ra}^{2n}).
+\]
+The integrand is nonnegative, so we can restrict to $B_a^n(x_0)\times(y_0+[-\pi a,\pi a]^n)$ and integrate over a complete period. This implies
+\[
+ \int_{B_a^n(x_0)}(S_a-A_a)(x)\,dx\le C a^{n+1}.
+\]
+Since $S_a-A_a$ is $2L$-Lipschitz, its value at $x_0$ is at most $Ca$, proving \eqref{eq:mean}.
+
+For \eqref{eq:exp}, enlarge $R$ by a fixed factor if necessary and consider the psh function
+\[
+ v(\zeta)=a^{-1}\big(u_a(x_0+iy_0+a\zeta)-S_a(x_0)\big)
+ \quad\text{on } B_R^{2n}.
+\]
+It satisfies $v(0)=0$ and $v\le LR$. We give a uniform exponential integrability argument to keep track of the shrinking scale. On any complex line through the origin restrict $v$ to the disc $|\xi|<R$. Put $R_1=3R/4$, $R_2=R/2$. Jensen's formula bounds the Riesz mass $m$ of this subharmonic function on $|\xi|<R_1$ by a constant depending only on $LR$ and $R/R_1$ (one may use a radius strictly between $R_1$ and $R$). On the $R_1$ disc decompose
+\[
+ v(\xi)=h(\xi)-\int G_{R_1}(\xi,\eta)\,d\nu(\eta),
+\]
+where $\nu=(2\pi)^{-1}\Delta v$ and $h$ is the harmonic extension of the boundary values. We have $h\le LR$ and $h(0)\ge0$ by the representation and $v(0)=0$. Harnack applied to $LR-h$ gives a uniform lower bound on $h$ for $|\xi|\le R_2$. The Green kernel satisfies $0\le G_{R_1}(\xi,\eta)\le\log(2R_1/|\xi-\eta|)$. For $m>0$, Jensen's inequality for the probability measure $\nu/m$ now gives
+\[
+ e^{-c v(\xi)}\le C\int
+       \left(\frac{2R_1}{|\xi-\eta|}\right)^{cm}\frac{d\nu(\eta)}{m}.
+\]
+Choose $c>0$ such that $cm\le1$ for the uniform mass bound; the integral of the right hand side over $|\xi|<R_2$ is uniformly bounded by integrability of $|\xi-\eta|^{-1}$ in real dimension two. If $m=0$ the harmonic lower bound suffices. The constants are uniform over all complex lines. Polar coordinates in $\C^n$, averaging over the phases in these lines and using $r^{2n-1}\le R_2^{2n-2}r$, give $\int_{B_{R_2}^{2n}} e^{-cv}\le C$.
+
+Choose $R_2$ large enough to contain the rescaled product $B_1^n\times[-\pi,\pi]^n$. On the original product over $B_a(x_0)$ we have $W_a/a\le L-v$ in the rescaled coordinates. Changing variables and dividing by $(2\pi a)^n$ for Haar probability gives
+\[
+ \int_{B_a(x_0)\times\T^n} e^{cW_a/a}\,dx\,d\bar\theta\le Ca^n.
+\]
+A real $a$-mesh covering of $K$ has $O(a^{-n})$ balls. Summing gives \eqref{eq:exp}, and Markov's inequality gives \eqref{eq:tail}.
+\end{proof}
+\begin{remark}
+Theorem \ref{thm:angular} does not use the Monge--Amp\`ere equation or smoothness of a limit at the wall. In particular, for every $N>0$ there is $C_N$ such that the normalized mass of $\{W_a>C_Na\log(1/a)\}$ in a compact subcollar is $O(a^N)$ under Proposition \ref{prop:density}. This controls values, not Hessians. It is related to the average potential and Skoda estimates in \cite[Section 4.2]{LiHybrid} and \cite{LiSkoda}; we do not claim that the local exponential integrability principle is new.
+\end{remark}
+
+\section{Converting volume concentration into pointwise control}
+The useful additional condition is an intrinsic metric depth, not an a priori solution of the real equation at the wall.
+
+\begin{theorem}[Metric-depth bound]\label{thm:depth}
+Suppose $(X_t,g_t)$ are compact connected Ricci-flat K\"ahler manifolds of complex dimension $n$, with $\operatorname{diam}(X_t,g_t)\le D_*$, and contain the embedded tubes of Section 1. Suppose $\omega_t=\ddc u_t$ there, $|u_t|$ uniformly bounded locally, and the normalized volume has uniformly bounded coordinate density on compact subcollars. Assume for $D_1\Subset D$ that
+\[
+ \sup_{x\in D_1,\ \theta,\theta'}
+ \left|\log f_t(x,\theta)-\log f_t(x,\theta')\right|\le \epsilon_t,
+ \qquad \det H_{u_t}=f_t>0,
+\]
+with $0\le\epsilon_t\le1$. For any $p\in\calC_a(D_1)$ and $0<r\le1$ such that $B_{g_t}(p,2r)\subset\calC_a(D_1)$, one has
+\begin{equation}\label{eq:depth}
+ W_t(p)\le C a\left(1+\log\frac{D_*+1}{r}\right)+C\epsilon_t r^2.
+\end{equation}
+The constant is uniform. In particular, on any smaller coordinate region with available radii $r_t$ such that $a\log(1/r_t)\to0$, the angular deficit tends to zero uniformly. If $r_t\ge a^N$ for a fixed $N$, it is $O_N(a\log(1/a)+\epsilon_t)$.
+\end{theorem}
+\begin{proof}
+Fix $p=(x,y)$, choose an angular translation $\alpha$ attaining $u_t(x,y+\alpha)=S_t(x)$, and set $w(z)=u_t(z+i\alpha)-u_t(z)$ on the tube. Both potentials have positive complex Hessian. The arithmetic--geometric mean inequality for the relative Hermitian matrix gives
+\[
+ \operatorname{tr}_{H_{u_t}} H_{u_t(\cdot+i\alpha)}
+ \ge n\left(\frac{f_t(\cdot+i\alpha)}{f_t}\right)^{1/n}
+ \ge n-C\epsilon_t.
+\]
+With the conventional fixed factor in the metric Laplacian, $\Delta_{g_t}w\ge-C\epsilon_t$. Thus $w_+=\max(w,0)$ is a nonnegative weak subsolution with the same lower Laplacian bound, and $w_+\le W_t$. The Ricci-nonnegative local mean-value inequality for subsolutions on a metric ball (equivalently, the usual Moser mean-value inequality with constant source) gives
+\[
+ W_t(p)=w_+(p)\le C_n\left(\frac1{\mu_t(B)}\int_B w_+^2\,d\mu_t\right)^{1/2}
+                +C_n\epsilon_t r^2,
+ \qquad B=B_{g_t}(p,r).
+\]
+The hypothesis about $B_{g_t}(p,2r)$ ensures that the equation is available throughout the balls used in the interior estimate. No coordinate ellipticity is used in this inequality, only the intrinsic Ricci bound. Here $\mu_t$ is global normalized Riemannian volume, which differs from Riemannian volume by a constant on each fibre.
+
+Put $m=\mu_t(B)$. Theorem \ref{thm:angular} yields, for $h\ge0$,
+\[
+ m^{-1}\mu_t(B\cap\{W_t>h\})\le\min\{1,Cm^{-1}e^{-ch/a}\}.
+\]
+The layer cake formula, splitting at $h_0=(a/c)\log(C'/m)$ for $C'\ge\max(C,e)$, shows that
+\[
+ m^{-1}\int_B W_t^2\,d\mu_t
+ \le h_0^2+\int_{h_0}^\infty 2h Cm^{-1} e^{-ch/a}\,dh
+ \le C a^2(1+\log(1/m))^2.
+\]
+By Bishop--Gromov, since $X_t$ has diameter at most $D_*$, $m\ge (r/(D_*+1))^{2n}$ for the radii in question. Substitution proves \eqref{eq:depth} and its uniform consequences.
+\end{proof}
+
+\begin{corollary}[Exponential escape necessary for a fixed defect]\label{cor:escape}
+In the setting of Theorem \ref{thm:depth}, if $\epsilon_t\to0$ and $W_t(p_t)\ge h>0$ for arbitrarily small $t$, then for those $t$ sufficiently small,
+\[
+ \dist_{g_t}\big(p_t,X_t\setminus\calC_a(D_1)\big)
+ \le C_h e^{-c h/a}.
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:depth} with $r$ equal to the smaller of $1$ and one quarter of the distance to the complement. For small $t$ the density-error term is at most $h/2$. Rearranging gives the estimate; in particular the cap at radius $1$ cannot occur for arbitrarily small $t$ with a fixed positive defect.
+\end{proof}
+
+For maximally degenerate polarized families in the class $a c_1(L)$ the uniform diameter bound is supplied by Li--Tosatti \cite{LT}. The density oscillation is exponentially small by Proposition \ref{prop:density}. The missing hypothesis is therefore a lower bound on \emph{intrinsic} metric depth for all points of a fixed smaller coordinate tube. We have not deduced it from the fixed logarithmic coordinate width. A short metric path could, in principle, leave the coordinate neighborhood along a highly degenerate part of the wall. Euclidean coordinate separation cannot be substituted for intrinsic distance before ellipticity has been established. Theorem \ref{thm:depth} is not an estimate of that distance.
+
+\section{Transmission and mesoscopic ellipticity}
+\begin{proposition}[Boundary transmission independent of metric depth]\label{prop:boundary}
+Let $u_t$ be as above, and let $D'\Subset D$ be a bounded real domain with continuous boundary values of $u_t$ on the closed tube. Suppose $|u_t|\le M$, and put
+\[
+ \delta_t=\sup_{x\in\partial D'}\osc_\theta u_t(x,\theta),\qquad
+ k_t=\left(\frac{\sup_{\calC_a(D')}f_t}{\inf_{\calC_a(D')}f_t}\right)^{1/n}.
+\]
+Then
+\begin{equation}\label{eq:boundary}
+ \sup_{x\in D'}\osc_\theta u_t(x,\theta)\le \delta_t+2M(k_t-1).
+\end{equation}
+In particular this applies on moving domains in a fixed compact tube, with the same constants when the uniform bounds hold.
+\end{proposition}
+\begin{proof}
+For any angular translation $u_t^\alpha$, set $v=k_t u_t^\alpha-(k_t-1)M-\delta_t$. The definition of $\delta_t$ and $u_t^\alpha\le M$ give $v\le u_t$ on the real boundary. The angular quotient has no boundary. Also $\det H_v=k_t^n f_t^\alpha\ge f_t=\det H_{u_t}$. Classical comparison gives $v\le u_t$ in the tube. To see the non-strict case directly, add $\eta(|x|^2-C_0)$ to $v$ with $C_0\ge\sup_{D'}|x|^2$: its complex Hessian is strictly increased, the boundary inequality is preserved, and an interior positive maximum of the difference would contradict monotonicity of the determinant on positive Hermitian matrices. Let $\eta\downarrow0$. Rearranging gives $u_t^\alpha-u_t\le\delta_t+(k_t-1)(M-u_t^\alpha)\le\delta_t+2M(k_t-1)$. Taking the supremum over shifts proves \eqref{eq:boundary}.
+\end{proof}
+
+\begin{proposition}[Convex limit and lower real MA bound]\label{prop:real}
+Suppose $D$ is a fixed real ball, $u_t$ are uniformly locally bounded smooth strictly psh potentials on $\calC_a(D)$, and \eqref{eq:density} holds on compact subdomains. Assume that on a dense open $G\subset D$ they converge uniformly on compact real subdomains, for all angles, to a function $U_G$ independent of angle. Then $S_t$ and $A_t$ converge locally uniformly on $D$ to the same continuous convex function $U$, extending $U_G$. In the Alexandrov sense,
+\begin{equation}\label{eq:lower}
+ \MA_{\R}(U)\ge 4^n\lambda\,dx\quad\text{on }D.
+\end{equation}
+Equality holds on $G$. Without more control the measure $\MA_{\R}(U)-4^n\lambda\,dx$ may not be discarded on $D\setminus G$.
+\end{proposition}
+\begin{proof}
+Convexity and local bounds give local uniform precompactness. The dense good set determines every subsequential limit uniquely by continuity, and \eqref{eq:mean} equates the limits of the two envelopes. Differentiating the angular average and integrating away the angular derivatives gives $\avg{H_{u_t}}=D^2A_t/4$. Concavity of the $n$th root of the determinant on positive Hermitian matrices yields
+\[
+ \det(D^2A_t)^{1/n}\ge 4\avg{f_t^{1/n}}\ge 4(\inf f_t)^{1/n}.
+\]
+Continuity of Alexandrov MA under locally uniform convergence of convex functions proves \eqref{eq:lower}, since $f_t\to\lambda$ uniformly on compact subsets. On $G$ the actual potentials, lifted periodically to the universal cover, converge locally uniformly to $U(\Re z)$. Bedford--Taylor continuity of the complex MA measure \cite{BT} and the torus-invariant real/complex Hessian relation give equality there. That relation for a continuous convex function follows by convolution with smooth real mollifiers on compact subdomains and both MA continuity theorems.
+\end{proof}
+
+In the intended application the dense good convergence is supplied on the regular interiors of maximal cells by weak comparison and hybrid potential convergence \cite{LiVI,LiHybrid} in compatible local frames. It is an explicit hypothesis of Proposition \ref{prop:real}. In the analytic chart, a frame of the extended polarization differs from a nonvanishing local model frame near an endpoint by a monomial in the vertical components times a holomorphic unit. After logarithmic normalization the difference is an affine function plus $O(a)$ on compact interior logarithmic subsets. This is the needed compatibility when the indicated models and frames are available. We do not infer angular convergence on the wall from that hypothesis.
+
+\begin{theorem}[Crossing criterion without a prescribed wall solution]\label{thm:cross}
+Under Proposition \ref{prop:real}, assume in addition one of the following on a fixed real domain $D'\Subset D$:
+\begin{enumerate}[label=(\roman*)]
+\item the hypotheses of Theorem \ref{thm:depth} hold on a slightly larger compact tube, with a lower bound $r_t>0$ for the available intrinsic metric radii at every point of $\calC_a(D')$, and $a\log(1/r_t)\to0$, $\epsilon_t\to0$;
+\item $\sup_{\partial D'}\osc_\theta u_t\to0$.
+\end{enumerate}
+Then $u_t\to U$ locally uniformly on the full tube over $D'$ in the periodic lifts, and
+\begin{equation}\label{eq:equality}
+ \MA_\R(U)=4^n\lambda\,dx\quad\text{in }D'.
+\end{equation}
+Except for a set of zero $\mathcal H^{n-1}$ measure, $U$ is smooth and has positive definite Hessian on $D'$. The lifted Ricci-flat metrics are uniformly elliptic and converge smoothly on compact subsets of that regular open set (using the smooth density convergence in Proposition \ref{prop:density}). This includes $\mathcal H^{n-1}$-almost every point of a regular affine face lying in $D'$.
+\end{theorem}
+\begin{proof}
+Under (i), \eqref{eq:depth} bounds the angular deficit uniformly by $o(1)$. Under (ii), \eqref{eq:boundary} bounds the entire angular oscillation uniformly by $o(1)$, since $k_t\to1$ by \eqref{eq:density}. In each case $S_t\to U$ by Proposition \ref{prop:real}, and $0\le S_t-u_t\to0$ uniformly locally. On the fixed universal cover, Bedford--Taylor continuity yields \eqref{eq:equality}, as in the proof of Proposition \ref{prop:real} but now also on the wall. Real MA partial regularity (Mooney \cite[Theorem 1.1]{Mooney}) gives strict convexity away from a set of $\mathcal H^{n-1}$ measure zero. For positive constant density, the interior regularity theorem on compact sections (Caffarelli \cite{Caffarelli}) gives smoothness and positive definite Hessian at these points. The regular set is open. Notice that this uses equality, not merely the lower bound \eqref{eq:lower}.
+
+At a regular point choose a sufficiently small fixed complex coordinate ball. Subtract the affine Taylor polynomial of $U$ and divide by the square of the ball radius. The smooth $U$ is then arbitrarily close to its positive complex-Hessian quadratic polynomial, and the rescaled $u_t$ are close as well for all sufficiently small $t$. The small perturbation interior theorem for the complex MA equation (Savin \cite{Savin}, in the CY application of \cite{LiMetric,LiVI}) applies to the periodic lifts on genuine Euclidean balls. The density and its derivatives are controlled on the slightly larger chart; the theorem gives uniform Hessian bounds and higher interior estimates. Compactness of the chosen regular subdomain, followed by uniqueness of the potential limit, gives uniform ellipticity and smooth metric convergence there. No a priori regular wall solution was used: the real equation and regularity were derived after imposing one of the two transmission hypotheses.
+\end{proof}
+
+\begin{corollary}[A moving mesoscopic scale]\label{cor:scale}
+Under Theorem \ref{thm:cross}, fix a regular point $x_0$ in the interior of $D'$, possibly on the face. On a fixed compact neighborhood let $e_t=\sup|u_t-U|\to0$ (all angles). For example in case (i) it is bounded by $\sup|A_t-U|+Ca(1+\log((D_*+1)/r_t))+C\epsilon_t+Ca$. Set
+\[
+ \rho_t=(a+e_t)^{1/4}.
+\]
+Then $\rho_t\to0$, $a/\rho_t\to0$, and $e_t/\rho_t^2\to0$. On the lifted complex ball of radius $2\rho_t$ centered over $x_0$ at any angle, the rescaled potential, after subtracting its limiting affine Taylor polynomial, converges uniformly to the positive-Hessian quadratic model; the density tends smoothly to the required constant. The interior perturbation theorem consequently gives two-sided ellipticity on a smaller such ball uniformly in the angle and parameter.
+\end{corollary}
+\begin{proof}
+The scale relations follow directly from $\rho_t^2=(a+e_t)^{1/2}$. Taylor expansion of the smooth real limit and $e_t=o(\rho_t^2)$ give the quadratic approximation. Coordinate rescaling by $\rho_t$ and potential rescaling by $\rho_t^{-2}$ leave the Hessian determinant equation unchanged except for evaluating the density at rescaled arguments. Its derivatives on the unit ball converge by Proposition \ref{prop:density}; the limiting quadratic has determinant $\lambda$ in complex Hessian convention. Apply the same small perturbation theorem as above. Since $a=o(\rho_t)$, the resulting chart is long in fibre coordinate units. With the exact symplectic periods from Section 3, it can serve as the common input for local special Lagrangian deformation and regular-leaf matching. This does not construct singular fibres.
+\end{proof}
+
+\begin{remark}[Removable bounded defects versus a wall sheet]
+If a relatively compact domain surrounds a bad subset and its full real boundary is contained in $G$, condition (ii) is available. Hence no fixed positive angular oscillation defect can remain trapped inside such a domain. This includes an isolated bad pocket at a face when it admits a good surrounding boundary. It does not cover a whole omitted face running out to the sides of every candidate domain. The maximum principle does not permit the uncontrolled lateral boundary values of a thin slab to be ignored. A general codimension-one wall need not admit such a good surrounding boundary.
+\end{remark}
+
+\section{What can shrinking-collar mass control achieve?}
+We distinguish potential concentration from actual coverage by regular metric chart cores. The following estimate quantifies a useful coverage test and its limitations.
+
+\begin{lemma}[Fibre-scale buffer threshold]\label{lem:coverage}
+Let $(X_a,g_a)$ be compact connected Riemannian manifolds of real dimension $2n$ with $\operatorname{Ric}\ge0$ and $\vol(X_a)\le C_0a^n$. Let $G_a$ be a nonempty subset of certified regular cores and $E_a\supset G_a$ their enlarged chart region. Suppose fixed constants $b,c>0$ satisfy, for each $q\in G_a$,
+\[
+ B_{g_a}(q,ba)\subset E_a,\qquad
+ \vol B_{g_a}(q,ba/8)\ge c a^{2n}.
+\]
+If $E_a\ne X_a$, then
+\begin{equation}\label{eq:coverage}
+ \mu_a(X_a\setminus G_a)\ge c' a^n,\qquad c'=4^{-2n}c/C_0,
+\end{equation}
+where $\mu_a$ denotes normalized Riemannian volume. In particular $\mu_a(X_a\setminus G_a)=o(a^n)$ forces $E_a=X_a$ for small $a$ under these hypotheses.
+\end{lemma}
+\begin{proof}
+Take $p\notin E_a$. The buffer assumption implies $\dist(p,G_a)\ge ba$. Along a minimizing geodesic from $p$ to any point of $G_a$ choose $z$ with $\dist(z,G_a)=ba/2$, using continuity of distance to a set. Choose $q\in G_a$ with $d(z,q)<3ba/4$. Then $B(z,ba/4)$ is disjoint from $G_a$ and $B(z,ba)$ contains $B(q,ba/8)$. Bishop--Gromov gives $\vol B(z,ba/4)\ge4^{-2n}\vol B(z,ba)\ge4^{-2n}ca^{2n}$. Divide by the upper bound on the total volume to prove \eqref{eq:coverage}.
+\end{proof}
+The ball-volume hypothesis follows, for example, from a uniformly elliptic logarithmic chart with a sufficient intrinsic buffer: a small Euclidean product ball of radius proportional to $a$ is inside the metric ball and has volume bounded below by a constant times $a^{2n}$. But it must be verified for the chosen regular cores. A global metric diameter upper bound alone would instead give a normalized ball lower bound of order $a^{2n}$.
+
+On the fixed common tube Proposition \ref{prop:density} gives exact moving-set estimates: the mass of an omitted full wall slab of width $\rho_a$ over a fixed nontrivial tangential patch is comparable to $\rho_a$. A mesoscopic overlap needs $a=o(\rho_a)$ if the target metric is comparable to the logarithmic model. Thus the mass of the whole omitted slab is not $o(a^n)$ for any such width when $n\ge2$. Taking $\rho_a=o(a^n)$ would lose the long overlap. This is a limitation of the full-slab omission strategy and of this particular coverage criterion; it is not a lower bound for the true exceptional set of a fibration and does not rule out a better argument.
+
+The angular-value exceptional set in Theorem \ref{thm:angular} \emph{does} have mass smaller than any prescribed power of $a$ with the indicated $O(a\log(1/a))$ threshold. It would be unjustified to substitute its complement for $G_a$ in Lemma \ref{lem:coverage}. A point with a good potential value need not have a full nearby complex ball of good potential values, uniform Hessian bounds, or a metric buffer. Theorem \ref{thm:depth} provides a valid conversion using intrinsic balls; its depth assumption, rather than mass of an angular set, is the remaining issue.
+
+\begin{proposition}[Metric adjacency of already regular end tori]\label{prop:adjacency}
+Let $u_a$ obey the uniform potential bounds on a fixed common tube. Consider a straight segment of length $l>0$ in a fixed compact real subdomain joining two points whose entire angular coordinate tori have $g_a$-diameters at most $d_a$. The ambient Hausdorff distance between the two coordinate tori is at most $C\sqrt l+d_a$.
+\end{proposition}
+\begin{proof}
+Parametrize the segment by real arclength $s$ and direction $v$ of unit Euclidean length. The angular average of $g_a(v,v)$ is a fixed convention-dependent multiple of $\partial_{vv}A_a$ because averaging removes all derivatives in $y$. The integral of $\partial_{vv}A_a$ along the segment is the difference of its two directional derivatives, bounded by a fixed constant by convexity and uniform interior Lipschitz bounds. Averaging the lengths of straight coordinate paths with constant angle and using Cauchy--Schwarz on the product of the segment and the angular probability space gives at most $C\sqrt l$. At least one constant-angle path has no greater length. All other points of either endpoint torus can be joined to its endpoint along the ambient metric within the torus diameter bound, which proves the Hausdorff estimate. No bound on the metric between the end tori is assumed.
+\end{proof}
+This last estimate identifies possible short metric connections across a narrowing wall collar between already certified end tori. It provides neither a lower bound on distances nor an intermediate special Lagrangian leaf.
+
+\section{Proof audit and exact unresolved implication}
+The substantive deductions of this note are the analytic collar on an existing rational-stratum model, the uniform logarithmic-coordinate volume density, the angular mean and exponential-tail estimates, the intrinsic depth inequality, boundary transmission, and the fibre-scale coverage threshold. All statements distinguish their hypotheses from their conclusions. They are not an unconditional regularity theorem across general skeleton faces. In particular:
+\begin{itemize}
+\item The analytic contraction proof uses comparison for coherent direct images, not convergence of an arbitrary formal linearization. The line-bundle extension step is essential for the actual coordinates and for the scalar K\"ahler potential. Without an analytic model with the stated divisor multiplicities it cannot be applied.
+\item Dense good convergence and convexity give the lower real MA measure bound on the full face chart. They do not supply the opposite inequality. Even a continuous strictly convex function can have singular MA mass. Mooney's real regularity theorem is invoked for smoothness only after equality is obtained. A priori complex MA density control does not give a general interior $C^2$ bound for bounded psh solutions; singular positive-density examples in complex dimension at least two are a further caution (see \cite{WW} for recent constructions). No such example is asserted to be a counterexample in our collapsing CY setting.
+\item Uniform volume-density bounds and exponential potential-value concentration do not make the metric uniformly elliptic. In applying the mean-value argument, the metric ball has to remain inside the chart on which the translated potential is defined. Fixed real coordinate width alone is not a metric-depth estimate. The subexponential-depth hypothesis is strictly a new target for the proof, not a consequence of our arguments.
+\item Boundary comparison controls all boundary portions. It cannot be used with only the two normal sides of a slab if the lateral boundary crosses uncontrolled wall regions. The full-slab volume estimate does not supply the missing boundary values.
+\item The known weak comparison result \cite{LiVI} is an almost-everywhere statement. An upgrade to all angular points above a face cannot be inferred merely from density of good base points. Non-Archimedean retraction comparison, when available, is a statement about the potential on the whole relevant fibre of the retraction \cite{Vilsmeier}.
+\end{itemize}
+The most concrete remaining analytic target is the following. For every fixed pair of nested regular-stratum logarithmic domains $D_0\Subset D_1$, prove, perhaps away from a controlled lower-dimensional set of base points, an estimate
+\[
+ a\log\left(1+\frac{1}{\inf_{p\in\calC_a(D_0)}
+ \dist_{g_t}(p,X_t\setminus\calC_a(D_1))}\right)\longrightarrow0.
+\]
+If a smaller good subdomain is used, the infimum is over its entire angular tube, not only over its Gauss section or almost all angles. This subexponential lower metric-depth bound, or a direct substitute giving uniform lower potential control, would eliminate fixed-height angular defects by Theorem \ref{thm:depth}. The resulting real equation and mesoscopic scale would then allow local regular fibration construction and comparison. Singular-fibre construction, uniqueness of exceptional supports, and a global continuous quotient would still be separate problems. The present work gives no estimate establishing that depth for a general wall.
+
+\paragraph{Prior art and status.} The formal toroidal neighborhood and its affine description are due to Nicaise--Xu--Yu. Li and Blum--Liu establish the prior metric SYZ proof chain. The uniform diameter, global Skoda, hybrid limit, real MA regularity and interior perturbation results used here are established inputs of the cited authors. We have combined these with local arguments for quantitative angular concentration and intrinsic metric-depth transmission; the proofs above are supplied for review. We found no exact overlap for the particular local quantitative reduction in the references consulted, but have not established publication-level novelty. The note should not be represented as a solution to the global SYZ conjecture or a new solution to the sponsor's metric problem. It is a technical research checkpoint requiring independent mathematical review.
+
+\paragraph{AI assistance.} Substantial AI assistance (OpenAI ChatGPT) was used to formulate the problem reductions, develop and check the local arguments, search and compare literature, draft the exposition and prepare the typeset note. The arguments have not been certified by a human expert or independently peer reviewed. The two email addresses on the title page are contact addresses only. No submission or external posting has been made.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BT} E. Bedford and B. A. Taylor, A new capacity for plurisubharmonic functions, \emph{Acta Math.} \textbf{149} (1982), 1--40.
+\bibitem{BL} H. Blum and Y. Liu, Valuative independence for Calabi--Yau varieties, arXiv:\href{https://arxiv.org/abs/2604.27890v2}{2604.27890v2} (25 November 2026).
+\bibitem{BJ} S. Boucksom and M. Jonsson, Tropical and non-Archimedean limits of degenerating families of volume forms, \emph{J. \`Ec. polytech. Math.} \textbf{4} (2017), 87--139.
+\bibitem{Caffarelli} L. A. Caffarelli, Interior $W^{2,p}$ estimates for solutions of the Monge--Amp\`ere equation, \emph{Ann. of Math.} \textbf{131} (1990), 135--150; and A localization property of viscosity solutions to the Monge--Amp\`ere equation and their strict convexity, \emph{Ann. of Math.} \textbf{131} (1990), 129--134.
+\bibitem{Grauert} H. Grauert, \"Uber Modifikationen und exzeptionelle analytische Mengen, \emph{Math. Ann.} \textbf{146} (1962), 331--368.
+\bibitem{LiMetric} Y. Li, Metric SYZ conjecture and non-Archimedean geometry, \emph{Duke Math. J.} \textbf{172} (2023), 3227--3255, arXiv:\href{https://arxiv.org/abs/2007.01384}{2007.01384}.
+\bibitem{LiSkoda} Y. Li, Uniform Skoda integrability and Calabi--Yau degeneration, \emph{Anal. PDE} \textbf{17} (2024), 2247--2256.
+\bibitem{LiHybrid} Y. Li, Degeneration of Calabi--Yau metrics and canonical basis, arXiv:\href{https://arxiv.org/abs/2505.11087}{2505.11087} (2025), especially Section 4.2.
+\bibitem{LiVI} Y. Li, Valuative independence and metric SYZ conjecture, arXiv:\href{https://arxiv.org/abs/2605.00516}{2605.00516} (2026), especially Theorems 1.4 and 1.8 and the question following the weak-comparison proof.
+\bibitem{LT} Y. Li and V. Tosatti, Diameter bounds for degenerating Calabi--Yau metrics, \emph{J. Differential Geom.} \textbf{127} (2024), 603--614.
+\bibitem{Mooney} C. Mooney, Partial regularity for singular solutions to the Monge--Amp\`ere equation, \emph{Comm. Pure Appl. Math.} \textbf{68} (2015), 1066--1084.
+\bibitem{NXY} J. Nicaise, C. Xu, and T. Y. Yu, The non-Archimedean SYZ fibration, \emph{Compos. Math.} \textbf{155} (2019), 953--972, arXiv:\href{https://arxiv.org/abs/1802.00287}{1802.00287}.
+\bibitem{Riem} O. Riemenschneider, Chapter 19, section 19.22, ``Grauert's Coherence Theorem,'' Theorem 19.59 (analytic comparison theorem), \href{https://www.math.uni-hamburg.de/home/riemenschneider/bookchap30.pdf}{online lecture text}.
+\bibitem{Savin} O. Savin, Small perturbation solutions for elliptic equations, \emph{Comm. Partial Differential Equations} \textbf{32} (2007), 557--578.
+\bibitem{Vilsmeier} C. Vilsmeier, A comparison of the real and non-Archimedean Monge--Amp\`ere operator, \emph{Math. Z.} \textbf{297} (2021), 633--668.
+\bibitem{WW} J. Wang and W. Wang, Singular solutions to the complex Monge--Amp\`ere equation II, arXiv:\href{https://arxiv.org/abs/2610.28606}{2610.28606} (20 October 2026).
+\end{thebibliography}
+\end{document}

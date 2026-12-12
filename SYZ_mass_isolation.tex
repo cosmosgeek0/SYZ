@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\M}{\mathbf M}
+\newcommand{\supp}{\operatorname{spt}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\title{Mass isolation and quantitative confinement of\\special Lagrangian cycles in long torus cylinders\\[5pt]\large A local compatibility result toward strong SYZ}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 \quad\textbullet\quad Research note for critical review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a perturbative mass-isolation statement for calibrated integral cycles in an embedded, sufficiently long, nearly flat Calabi--Yau torus cylinder. A cycle of mass strictly below twice the model fibre mass (with a fixed margin), even if it is singular, reducible, or not confined to the cylinder, must contain the regular special Lagrangian leaf through any point where it meets the certified inner region. The proof first isolates a closed portion by a lower-mass packing argument. Its mass is quantized by projection degree. The packing estimate in fact only requires bilipschitz metric bounds, via the Euclidean isoperimetric inequality. A bounded-variation estimate for the projected first moment then gives a quantitative horizontal support bound of order $\delta^{1/(2n+2)}$ for a perturbation of size $\delta$, before any graph regularity is assumed. Multiplicity-one regularity and the special Lagrangian implicit function theorem identify this portion exactly with a leaf and improve its horizontal spread to $O(\delta)$. As consequences, regular fibrations obtained in different certified charts agree on overlaps, including charts with different a priori fibre periods and phases; a fixed-mass closure of regular leaves has connected calibrated supports and cannot acquire a nonregular limit cycle meeting its certified regular region. For genuinely holomorphic cylinders, metric $C^0$ closeness suffices for the smooth local conclusion. On expanding holomorphic cylinders, uniform two-sided ellipticity alone yields the required closeness, with an inverse-length error estimate. The result is conditional on the availability of charts at the fibre scale. It neither establishes such charts across a general skeleton wall nor proves a partition by singular fibres. The flat rigidity and the local deformation theory have substantial prior art; no claim of publication priority or a new solution of metric SYZ is made.
+\end{abstract}
+
+\section{Scope and relation to SYZ}
+
+The metric SYZ statement for a polarized maximal degeneration asks for smooth common-phase special Lagrangian torus fibrations on open subsets whose relative volume tends to one, uniformly for all sufficiently small nonzero parameters. This is the scope of MathDB problem 397030. It is not the assertion of a continuous fibration on the whole compact manifold. Li's weak-comparison theorem \cite{Li2026}, combined with Blum--Liu's valuative-independence theorem \cite{BL}, supplies the established metric result. Engel--Mauri \cite{EM} give a strong result in the hyperk\"ahler setting under their hypotheses. We do not reprove those theorems, and do not treat this note as a new solution of the prize problem.
+
+The stronger geometric target considered here is a continuous map on the entire smooth fibre of a general maximal degeneration, with regular special Lagrangian torus fibres and a suitable calibrated description of exceptional fibres, compatible in the limit with the affine geometry of the essential skeleton. The precise singular-fibre definition is an additional choice in formulating strong SYZ; this note does not require smoothness of the map at exceptional fibres, nor codimension two of the finite-parameter discriminant. Joyce's work \cite{Joyce} is a reason to distinguish these requirements.
+
+We separate the following implications:
+\begin{enumerate}[label=(\roman*),nosep]
+\item extension of the real Monge--Amp\`ere description across regular skeleton walls;
+\item sufficiently long near-flat torus charts at the scale of a fibre, uniformly at moving points approaching such walls;
+\item compatibility of entire special Lagrangian leaves on chart overlaps;
+\item a partition by controlled singular fibres and continuity of the quotient.
+\end{enumerate}
+We prove a local result for (iii), with quantitative confinement of competing cycles and a fixed-mass compactification statement relevant to (iv). We do not deduce (i) or (ii) from full-measure comparison. In particular, Li \cite[Remark 4.4]{Li2026} identifies a codimension-two regularity question for the non-Archimedean potential. The affinoid torus fibrations of Nicaise--Xu--Yu \cite{NXY} are an algebraic/non-Archimedean input, not a uniform estimate for complex Ricci-flat metrics on shrinking collars.
+
+\section{Model and main result}
+
+Let $n\geq 2$, let $\Lambda\subset\R^n$ be a full lattice, and put $T=\R^n/\Lambda$. Orient $T$ by $\dd y_1\wedge\cdots\wedge\dd y_n=:\nu$. Write $v=\int_T\nu$ and
+\[
+ C_R=B_R(0)\times T,\qquad
+ g_0=|\dd x|^2+|\dd y|^2,\quad
+ \omega_0=\sum_{j=1}^n\dd x_j\wedge\dd y_j,\quad
+ \Omega_0=i^{-n}\bigwedge_{j=1}^n(\dd x_j+i\dd y_j).
+\]
+In this convention $\Omega_0|_{\{b\}\times T}=\nu$. A normalized Calabi--Yau structure $(g,\omega,\Omega)$ has $\omega$ K\"ahler and $\Omega$ a closed holomorphic volume form with the normalization that $\alpha=\Rea\Omega$ has comass one and calibrates phase-zero special Lagrangian planes. We use the usual orientation on calibrated currents. All norms on cylinders are in the flat coordinates, using local lifts in the torus direction. A calibrated integral cycle means an integral $n$-current of finite mass, without boundary, calibrated by $\alpha$. Its associated varifold is stationary \cite{HL,Allard,Simon}.
+
+\begin{theorem}[Uniform isolation and confinement]\label{main}
+Fix $0<\eta<1$. There are constants $R>12$, $\delta_0>0$ and $C<\infty$, depending only on $n,T,\eta$, with the following properties. Suppose a normalized Calabi--Yau manifold $(X,g_X,\omega_X,\Omega_X)$ contains a smooth embedded cylinder $\iota:C_R\to X$ and $a>0$ such that, for some common chosen phase $\theta$,
+\[
+ (g,\omega,\Omega)=\iota^*(a^{-2}g_X,a^{-2}\omega_X,
+ a^{-n}e^{-i\theta}\Omega_X),\qquad
+ \|(g,\omega,\Omega)-(g_0,\omega_0,\Omega_0)\|_{C^5(C_R)}\leq\delta\leq\delta_0.
+\]
+Assume $[\omega]=0$ in $H^2(C_R;\R)$ and $\int_{\{0\}\times T}\Ima\Omega=0$. Define
+\[
+ m=\int_{\{0\}\times T}\Rea\Omega>0.
+\]
+There is a smooth family of pairwise disjoint, compact phase-zero special Lagrangian tori $L_b$ ($b\in B_{R-3}$), with each torus a small graph in a common symplectic coordinate change. The parametrization is $C^1$-close to the product by $C\delta$ on this parameter range. Its image contains $B_{R-4}\times T$. Every $L_b$ has mass $m$ for $g$. In particular, the saturated open set $V=\bigcup_{b\in B_1}L_b$ is contained in $B_2\times T$ and contains $B_{1-C\delta}\times T$.
+
+Let $P$ be any compactly supported integral cycle in $X$ calibrated by $\Rea(e^{-i\theta}\Omega_X)$ and suppose
+\begin{equation}\label{massbound}
+ \M_{g_X}(P)\leq (2-\eta)a^n v.
+\end{equation}
+If $\supp P$ meets $\iota(B_2\times T)$ at $p$, then for the unique torus $L$ of the above family through $\iota^{-1}(p)$,
+\begin{equation}\label{decomp}
+ P=\iota_\#[L]+P',\qquad \M_{g_X}(P)=a^n m+\M_{g_X}(P'),
+\end{equation}
+where $P'$ is an integral cycle calibrated by the same form. In particular $P=\iota_\#[L]$ if $\M_{g_X}(P)\leq a^n m$. For the isolated portion $Q$ of the proof below, even before identifying it as $[L]$, there is $c\in\R^n$ with
+\begin{equation}\label{confinement}
+ \sup_{(x,y)\in\supp Q}|x-c|\leq C\delta^{1/(2n+2)},\qquad
+ \int |P_H|_{\tau_Q}|_{\rm HS}^2\,\dd\|Q\|_{g_0}\leq C\delta.
+\end{equation}
+Here $P_H$ is the flat horizontal orthogonal projection, $\tau_Q$ the approximate tangent plane, and $|\cdot|_{\rm HS}$ the Hilbert--Schmidt norm. After identification, the horizontal spread of $\supp Q$ is at most $C\delta$.
+\end{theorem}
+
+The hypothesis on $P$ is global, but no geometric bound outside the embedded cylinder is imposed. In particular, $P$ need not be a submanifold, connected, a graph, or homologous to the model torus in $X$. A scale $a$ is included to make the application to collapsing metrics transparent. The result is an existence of uniform constants; the smallness threshold after the regularity step is not given a numerical value.
+
+\section{The perturbative regular foliation}
+\begin{lemma}\label{foliation}
+For fixed $R,T$, the local period hypotheses and small $C^5$ error in Theorem \ref{main} give the tori and parametrization asserted there. Moreover any phase-zero special Lagrangian single graph that is sufficiently $C^{1,\beta}$-close to a vertical slice with centre in $B_{R-5}$ is one of the tori, for some fixed $0<\beta<1$.
+\end{lemma}
+\begin{proof}
+We give the local argument to specify the uniformity, rather than claim a new construction of special Lagrangian tori. Set $\sigma=\omega-\omega_0$. The homotopy $(x,y)\mapsto(sx,y)$ for $0\leq s\leq1$ gives the usual homotopy primitive of $\sigma-\pi_T^*(\sigma|_{\{0\}\times T})$. The remaining closed two-form on $T$ is exact by the cohomology hypothesis; choose its primitive using the fixed flat Hodge Green operator. Thus $\sigma=\dd\lambda$, with a primitive whose $C^{4,\beta}$ norm on $C_R$ is $O(\delta)$ for any fixed $\beta<1$. Constants are allowed to depend on $R,T,\beta$. Moser's flow for $\omega_s=\omega_0+s\sigma$, defined by $\iota_{W_s}\omega_s=-\lambda$, yields a diffeomorphism $\Psi$ onto its image on $C_{R-1}$ with $\Psi^*\omega=\omega_0$ and $\Psi-\mathrm{id}=O(\delta)$ in $C^{3,\beta}$. The lost unit of radius guarantees existence for the whole time interval. Write $\widetilde\Omega=\Psi^*\Omega$.
+
+For $b\in B_{R-3}$, the Lagrangian graph
+\[
+ G_{b,f}(y)=(b+\nabla f(y),y),\qquad \int_T f\nu=0,
+\]
+is defined for $f$ in a small ball of $C^{2,\beta}(T)$. Its imaginary volume equation is
+\[
+ \mathcal F(b,f)=\frac{G_{b,f}^*\Ima\widetilde\Omega}{\nu}=0.
+\]
+The target consists of mean-zero $C^{0,\beta}$ functions: the integral vanishes by the period hypothesis, closedness, and homotopy of the graph and Moser map to the slice. In the flat case the equation is the imaginary part of $\det(I-iD^2 f)$, with derivative $-\Delta$ at $f=0$. On mean-zero spaces $-\Delta:C^{2,\beta}\to C^{0,\beta}$ has bounded inverse. In a fixed small ball the derivative of the perturbed operator differs from $-\Delta$ by a quantity tending to zero with the ball radius and $\delta$, uniformly in $b$. Also $\|\mathcal F(b,0)\|_{C^{0,\beta}}=O(\delta)$. The contraction $f\mapsto f-(-\Delta)^{-1}\mathcal F(b,f)$ on a sufficiently small ball gives a unique small solution with $\|f_b\|_{C^{2,\beta}}\leq C\delta$. The implicit function theorem and differentiation in $b$ give $\|\partial_b f_b\|_{C^{2,\beta}}\leq C\delta$; the unperturbed operator is independent of $b$. Smoothness of the structures and elliptic regularity of the uniformly elliptic graph equation give smooth dependence and smooth graphs. The real volume form is positive by closeness. Hence $L_b=\Psi(G_{b,f_b}(T))$ is a calibrated torus. Closedness gives its mass $m$.
+
+The map $(b,y)\mapsto(b+\nabla f_b(y),y)$ is injective, since for fixed $y$ its horizontal part differs from the identity by a map with Lipschitz constant $<1$ on the convex ball. Its derivative is invertible. Its image, followed by $\Psi$, contains $C_{R-4}$: the inverse Moser map is defined there for small error and moves points by $O(\delta)$, and the horizontal equation can be solved by contraction on a small ball about the target. The same argument on $B_1$ gives the assertion for $V$. Finally, a small single Lagrangian graph after the Moser change is a closed one-form on $T$. It has the unique decomposition $b\cdot\dd y+\dd f$ with mean-zero $f$. A sufficiently small $C^{1,\beta}$ perturbation of a slice has $f$ in the uniqueness ball and $b\in B_{R-3}$. This proves the last claim. The argument is the standard local special Lagrangian perturbation method, cf. McLean \cite{McLean}, Zhang \cite{Zhang}, and Li \cite{Li2022}.
+\end{proof}
+
+\section{Isolation by mass and projection degree}
+\begin{lemma}[Lower mass without derivative control]\label{lower}
+In a Euclidean coordinate ball of real dimension $2n$, let a smooth metric satisfy $L^{-1}g_0\leq g\leq Lg_0$, and let a closed integral $n$-current be calibrated for $g$ by a smooth closed $n$-form. At every support point $p$, whenever the closed flat ball $\overline B_{r}(p)$ is contained in the coordinate ball, its flat mass is bounded below by $c(n,L)r^n$. No bound on derivatives of $g$ is required.
+\end{lemma}
+\begin{proof}
+For almost every $s<r$ the restriction $S_s$ to $B_s(p)$ is integral and its boundary is the slice on the radius-$s$ sphere. Set $h(s)=\M_{g_0}(S_s)$. The slicing inequality gives $\M_{g_0}(\partial S_s)\leq h'(s)$ almost everywhere. The Euclidean isoperimetric inequality for integral currents \cite{FF,Federer} gives a filling $F_s$ of this boundary of mass at most $C(n)\M_{g_0}(\partial S_s)^{n/(n-1)}$. Projecting radially onto the closed ball by nearest-point projection does not increase flat mass or alter the boundary. Hence we may assume the filling lies in the closed ball. Since the calibration is exact on the larger coordinate ball, it evaluates equally on $F_s$ and $S_s$. Calibration and metric comparison imply
+\[
+ h(s)\leq L^n C(n) h'(s)^{n/(n-1)}.
+\]
+The support condition gives $h(s)>0$ for all $s>0$. Consequently $(h^{1/n})'(s)\geq c(n,L)>0$ for almost every $s$. The function $h^{1/n}$ is nondecreasing, so its distributional derivative has nonnegative singular part. Integrating the inequality (first on a smaller interval strictly inside $(0,r)$, then taking limits) proves $h(r)\geq c'(n,L)r^n$. This proof also covers arbitrary support points, not just points of positive density where a classical monotonicity formula can be based. We assume $n\geq2$ throughout.
+\end{proof}
+
+\begin{lemma}[Empty collar]\label{collar}
+Choose $R$ sufficiently large depending on the model torus. Under the metric closeness hypothesis, any cycle $P$ in Theorem \ref{main} meeting $\iota(B_2\times T)$ has a nonzero closed calibrated portion $Q$ in the cylinder, containing that point of its support, with
+\[
+ \supp Q\subset B_{R-9}\times T,\qquad
+ \M_g(Q)\leq (2-\eta)v.
+\]
+After pushing $Q$ forward, its removal from $P$ leaves a calibrated integral cycle and the masses add, with the factor $a^n$.
+\end{lemma}
+\begin{proof}
+All computations inside the chart are with the rescaled metric. Fix a radius $r>0$ less than $1/8$ and less than one eighth of the flat injectivity radius of $T$. Lemma \ref{lower}, applied in local flat lifts of the torus and followed by metric comparison, gives a constant $c_0>0$ such that at any support point in $C_{R-1}$, the mass in its flat ball of radius $r$ is at least $c_0r^n$. More generally the same estimate holds for radii up to $r$. The constants are uniform for $C^0$-close metrics. The argument uses only the local area-minimizing property and geometry inside the chart; equivalently, under the original $C^5$ hypothesis one could use Riemannian monotonicity.
+
+Choose an integer $N$ with $Nc_0r^n>2v$, and set $s_j=3+4rj$ for $0\leq j<N$. Take $R=s_{N-1}+10$ (enlarge if needed). If the pulled-back support met every slice $\{|x|=s_j\}\times T$, the disjoint radius-$r$ balls centred at the intersection points would contradict \eqref{massbound}. Thus some slice is disjoint from the support. Its compactness and the closedness of the support give an open collar about the slice disjoint from the support. Restrict the pulled-back current to $|x|<s_j$ and extend by zero inside the cylinder. This is a compactly supported integral cycle: no boundary term occurs since the support avoids a collar of the boundary. Equivalently, a smooth cutoff identically one on the inside portion and zero outside, with derivative supported in the empty collar, yields exactly the restriction on the current. This also proves integrality and mass additivity of the complementary restriction after pushforward to $X$. Since $s_j\geq 3$, the original support point remains in $\supp Q$. All bounds follow.
+\end{proof}
+
+\begin{lemma}[Degree and tilt]\label{degree}
+For $Q$ as in Lemma \ref{collar}, let $\pi:C_R\to T$ be the angular projection. For sufficiently small $\delta$ depending on $\eta$,
+\[
+ \pi_\#Q=[T],\qquad \M_g(Q)=m,\qquad |\M_{g_0}(Q)-v|\leq C\delta.
+\]
+If $D=\nu(\xi)$ denotes the signed vertical Jacobian on the flat oriented unit tangent $n$-vector $\xi$ of $Q$, then
+\begin{equation}\label{tilt}
+ \int(1-D)\,\dd\|Q\|_{g_0}\leq C\delta,\qquad
+ \int |P_H|_{\tau_Q}|_{\rm HS}^2\,\dd\|Q\|_{g_0}\leq C\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The projection pushforward is a closed integral top-dimensional current on the connected oriented torus, hence equals $k[T]$ for an integer $k$ by constancy. The closed form $\Rea\Omega$ has cohomology class $(m/v)[\pi^*\nu]$ on $C_R$, which retracts to $T$. Integration against the compactly supported closed current is therefore $km$. Calibration implies $\M_g(Q)=km>0$. Since $m=v+O(\delta)$, \eqref{massbound} forces $k=1$ for small $\delta$: choose $2m>(2-\eta)v$. Metric comparison gives the flat mass estimate. The signed Jacobian satisfies $|D|\leq1$ and $\int D\,\dd\|Q\|_{g_0}=v$, giving the first bound of \eqref{tilt}.
+
+Let $s_1,\dots,s_n\in[0,1]$ be the singular values of vertical projection restricted to the tangent plane, so $|D|=\prod s_j$. Then
+\[
+ |P_H|_{\tau_Q}|_{\rm HS}^2=\sum_j(1-s_j^2)
+ \leq 2n(1-|D|)\leq2n(1-D).
+\]
+Integration proves the other bound.
+\end{proof}
+
+\section{Quantitative confinement without a graph assumption}
+\begin{proposition}[First-moment estimate]\label{bv}
+For $Q$ as above, there exists $c\in\R^n$ with
+\[
+ \int |x-c|\,\dd\|Q\|_{g_0}\leq C\sqrt\delta,
+ \qquad \sup_{\supp Q}|x-c|\leq C\delta^{1/(2n+2)}.
+\]
+The estimates are uniform over all competing cycles satisfying the hypotheses; in particular they do not presuppose smoothness of $Q$.
+\end{proposition}
+\begin{proof}
+Write $\mu=\|Q\|_{g_0}$. For almost every $y\in T$, the integral zero-dimensional slice of $Q$ by $\pi$ has finite signed multiplicities. Its algebraic sum is one because $\pi_\#Q=[T]$. Denote the sum of absolute multiplicities by $A(y)$, and the total negative multiplicity by $N_-(y)$; then $A=1+2N_-$. The area/slicing formula for integral currents (see \cite{Federer,Simon}) gives
+\[
+ \int_T A\nu=\int |D|\,\dd\mu\leq v+C\delta,
+ \qquad \int_T N_-\nu\leq C\delta.
+\]
+On the good set $G=\{N_-=0\}$ the slice has exactly one positively oriented point (with multiplicity one). On the remaining set $E$, $\int_E A\nu\leq3\int N_-\nu\leq C\delta$ because $N_-$ is integer-valued.
+
+Define the signed first moment $u=(u_1,\dots,u_n)$ on $T$ by
+\[
+ \pi_\#(x_iQ)=u_i[T].
+\]
+Equivalently $u_i(y)$ is the signed sum of the $i$th horizontal coordinate in the slice. The functions are integrable with $\|u\|_{L^1}\leq R\int_T A\nu$. On $G$, $u(y)$ is just the unique horizontal position in the slice. Since $\partial Q=0$, for any smooth $(n-1)$-form $\zeta$ on $T$,
+\[
+ \partial\big(\pi_\#(x_iQ)\big)(\zeta)
+ =Q(x_i\pi^*\dd\zeta)=-Q(\dd x_i\wedge\pi^*\zeta).
+\]
+Thus the total variation of the distributional derivative of $u_i$ is at most a dimension constant times $\int |\nabla^{\tau_Q}x_i|\,\dd\mu$. By Cauchy--Schwarz and \eqref{tilt}, this is $O(\sqrt\delta)$. In particular $u\in BV(T;\R^n)$, and the $BV$ Poincar\'e inequality on the fixed flat torus implies
+\[
+ c=v^{-1}\int_T u\nu,\qquad \int_T|u-c|\nu\leq C\sqrt\delta.
+\]
+The Poincar\'e inequality follows, for example, by the $L^1$ Poincar\'e inequality for smooth periodic functions and approximation of $BV$ functions by periodic mollification. Also $|c|\leq C_R$.
+
+The unsigned area formula now gives
+\begin{align*}
+ \int |x-c|\,|D|\,\dd\mu
+ &\leq \int_G|u-c|\nu+C_R\int_E A\nu\\
+ &\leq C\sqrt\delta.
+\end{align*}
+The omitted term is bounded by $C_R\int(1-|D|)\,\dd\mu\leq C\delta$. This proves the first estimate.
+
+For any $(x_0,y_0)\in\supp Q$ let $d=|x_0-c|$. The flat ball about that point of radius $\rho=\min(r,d/2)$ has $|x-c|\geq d/2$. By the local lower mass estimate in Lemma \ref{lower}, its flat mass is at least $c_1\rho^n$. Therefore
+\[
+ (d/2)c_1\min(r,d/2)^n\leq C\sqrt\delta.
+\]
+For small $\delta$, first $d<2r$ and then $d^{n+1}\leq C\sqrt\delta$. The case $d=0$ is automatic. This proves the support estimate. Notice that projecting the current alone would not rule out a long thin tentacle; the uniform lower mass bound at all support points is essential for the last step.
+\end{proof}
+
+\begin{corollary}[$C^0$ confinement for calibrated cycles]\label{weak}
+For the isolation, degree, tilt and support-confinement conclusions of Lemmas \ref{collar}, \ref{degree} and Proposition \ref{bv}, it is enough that the pulled-back metric is $C^0$-close to $g_0$ by $\delta$ and the pulled-back closed calibration $\alpha$ has period $|\int_T\alpha-v|\leq C_0\delta$ (with a fixed $C_0$). Neither the existence of a regular special Lagrangian foliation nor the Calabi--Yau equations are needed for these conclusions. The ambient current must be calibrated for the metric and obey the mass bound. Constants may also depend on $C_0$.
+\end{corollary}
+\begin{proof}
+The preceding three proofs use only the uniform lower mass bound, the comparison of $g$ with $g_0$, the positive period $m$ and calibration. Lemma \ref{lower} supplies the lower mass bound using only the $C^0$ metric hypothesis. No assertion of graphical or smooth convergence is made in this corollary.
+\end{proof}
+
+\section{Identification with an entire regular leaf}
+\begin{lemma}[Uniform one-sheet regularity]\label{allard}
+For sufficiently small $\delta$, the cycle $Q$ in Lemma \ref{collar} is a multiplicity-one single graph converging in $C^{1,\beta}$ to a vertical slice as $\delta\to0$, uniformly in the admissible data (for fixed model and $R$). The phrase ``converging'' allows the centre of the slice to vary. One may choose a fixed exponent $\beta>0$.
+\end{lemma}
+\begin{proof}
+We spell out the compactness argument and its reliance on the multiplicity-one regularity theorem. If the assertion failed along $\delta_j\to0$, Proposition \ref{bv} puts each $Q_j$ within $o(1)$ of $\{c_j\}\times T$, with $c_j$ bounded. Pass to a subsequence with $c_j\to c_*$. Since the supports lie in $B_{R-9}\times T$, the limiting slice is well inside the chart (in fact $|c_*|\leq2$ if one tracks the point of contact). Lemma \ref{degree} implies varifold convergence to that slice with multiplicity one. To see this directly, test against a continuous function of point and tangent plane. By confinement and the integral tilt bound, replacing its arguments by $(c_*,y,T_yT)$ changes its integral by $o(1)$, using uniform continuity and Chebyshev's inequality. Replacing the weight $\dd\|Q_j\|_{g_0}$ by $D_j\dd\|Q_j\|_{g_0}$ costs $O(\delta_j)$ in total variation, and the projection degree makes the latter integral exactly integration against $\nu$ on $T$.
+
+Use the interior multiplicity-one Allard regularity theorem in Riemannian coordinates \cite{Allard,Simon}. Its small excess conclusion is uniform in a family of metrics converging in $C^2$ on fixed coordinate balls. Here the associated varifolds are stationary for $g_j$, the metrics tend smoothly (at least in $C^2$) to the flat metric, and the limit is a smooth plane in local flat coordinate balls, with multiplicity one. Thus on smaller coordinate balls about the limit slice the supports are multiplicity-one $C^{1,\alpha}$ graphs with norms tending to zero after translation to the slice (one may decrease the H\"older exponent). These are standard local consequences of the mass-ratio and tilt version of Allard's theorem in smooth Riemannian metrics, not a use of Euclidean stationarity for a varying metric. The local balls can be chosen from a finite cover of the compact slice; the support estimate ensures that there are no additional portions outside their union. The projection of the resulting compact submanifold to $T$ is a local diffeomorphism. It has positive orientation because the tangent is close to vertical and the calibrating form is close to $\Rea\Omega_0$. It is therefore a covering, with total degree one by Lemma \ref{degree}. Consequently it is a single global graph, with multiplicity one. The local graph estimates on the finite cover yield global $C^{1,\beta}$ convergence for an exponent $0<\beta<\alpha$. This contradicts the hypothesized failure. This argument also shows precisely why a mass gap or a degree-one assumption is needed for this regularity step: a multiplicity-two flat limit does not permit this invocation of Allard.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{main}]
+Choose $R$ as in Lemma \ref{collar} and then decrease $\delta_0$ to satisfy all the smallness conditions in Lemmas \ref{foliation}, \ref{degree}, \ref{allard} and Proposition \ref{bv}. The local family is given by Lemma \ref{foliation}. Given $P$ and the intersection point, isolate $Q$. Its graph after the inverse Moser diffeomorphism is still $C^{1,\beta}$-close to a slice, with centre in $B_{R-5}$. Its tangent planes are special Lagrangian almost everywhere by calibration, and by continuity everywhere on the $C^1$ graph. Lemma \ref{foliation} identifies it with $[L_b]$, including orientation and multiplicity. Indeed the graph is Lagrangian, its closed one-form splits into a constant plus an exact form, and its potential solves the unique small imaginary-volume equation. The original point is on this leaf; the family is disjoint. Pushing forward and using the mass-additive restriction proves \eqref{decomp}. The quantitative estimates before identification were proved in Lemma \ref{degree} and Proposition \ref{bv}; the perturbative graph estimate after identification improves horizontal spread to $O(\delta)$. If $P$ has mass at most $a^n m$, then the remainder has mass zero, hence is the zero current.
+\end{proof}
+
+\begin{remark}[Exact flat case and the mass threshold]
+Abouzaid--Imagi \cite[Lemma 4.5 and Corollary 4.7]{AI} already establish flat-cylinder rigidity of compact stationary integral varifolds and special Lagrangian currents. Their Remark 4.6 explicitly warns that the general flat conclusion fails under metric perturbations, citing examples with multiplicity two. Here the degree-one reduction isolates the regime of multiplicity-one regularity. The margin below two is imposed relative to the reference mass to keep it uniform under perturbation. We make no assertion that every larger-mass calibrated cycle is a union of regular leaves.
+\end{remark}
+
+\begin{corollary}[Holomorphic cylinder: $C^0$ metric input]\label{holomorphic}
+In Theorem \ref{main}, suppose instead that $\iota:C_{R+2}\to X$ is holomorphic for the flat complex structure $z=x+iy$ and the complex structure of $X$, and only the following are given:
+\[
+ \|a^{-2}\iota^*g_X-g_0\|_{C^0(C_{R+2})}\leq\eps,
+ \qquad [\iota^*\omega_X]=0.
+\]
+For sufficiently small $\eps$ there is a phase $\theta$, determined by the nonzero complex torus period, for which all conclusions of Theorem \ref{main} hold on $C_R$. The pre-regularity confinement exponent can be taken with $\eps$ itself, and the post-regularity horizontal spread is $O(\eps^{1/2})$.
+\end{corollary}
+\begin{proof}
+The rescaled metric is Ricci-flat K\"ahler in the fixed complex coordinates. Classical local higher derivative estimates for Ricci-flat K\"ahler metrics uniformly equivalent to Euclidean (explicitly, Hein--Tosatti \cite[Proposition 2.1]{HT}) give bounds for every derivative on $C_{R+1}$, by application on fixed-radius complex balls in the local lifts. The injectivity radius of the flat torus and the buffer give a common radius. In particular $C^{10}$ bounds hold, independently of $\eps$; interpolation on a further buffered cylinder gives $C^5$ distance from $g_0$ at most $C\eps^{1/2}$. The same holds for the K\"ahler form, since the complex structure is fixed.
+
+Write $a^{-n}\iota^*\Omega_X=f\Omega_0$ on the larger cylinder. Here $f$ is a nowhere-zero holomorphic function. Normalization of the Calabi--Yau structure and metric comparison give $\big||f|-1\big|\leq C\eps$. On fixed-radius local balls, $\log|f|$ is harmonic for the flat coordinates and bounded by $C\eps$. Interior harmonic derivative estimates and the Cauchy--Riemann equations (using local holomorphic logarithms) give $|\dd f|\leq C\eps$ on $C_{R+1}$. This bounds the oscillation of $f$ there by $C_R\eps$ using paths of bounded flat length. The average $v^{-1}\int_T f\nu$ is therefore nonzero and within $O(\eps)$ of a unit complex number. Let $\theta$ be its argument. We have $\|e^{-i\theta}f-1\|_{C^0(C_{R+1})}\leq C\eps$; local Cauchy estimates bound its $C^5$ norm on $C_R$ by $C\eps$. Its period is real and positive by construction. All hypotheses of Theorem \ref{main} are now satisfied with $\delta=C\eps^{1/2}$. The actual period differs from $v$ by $O(\eps)$, so Corollary \ref{weak} gives the better pre-regularity exponent with $\eps$. This implication uses holomorphicity of the entire cylinder, not merely pointwise closeness of metrics in arbitrary smooth coordinates.
+\end{proof}
+
+\begin{corollary}[Expanding holomorphic cylinders: ellipticity is sufficient]\label{expanding}
+Fix $T$, $A\geq1$ and $0<\eta<1$. Suppose there is a holomorphic embedding $\iota:C_L\to X$ and a fibre scale $a>0$ with
+\[
+ A^{-1}g_0\leq g:=a^{-2}\iota^*g_X\leq A g_0,
+ \qquad [\iota^*\omega_X]=0.
+\]
+For $L$ sufficiently large, there is a real symmetric positive-definite matrix $G$, with eigenvalues in a compact interval depending only on $A$, such that in a fixed buffered cylinder about the centre
+\[
+ \|g-g_G\|_{C^5}\leq C/L,\qquad
+ g_G=\sum_{i,j}G_{ij}(\dd x_i\dd x_j+\dd y_i\dd y_j).
+\]
+The corresponding K\"ahler form and phase-normalized holomorphic volume form are $O(L^{-1})$-close in $C^5$ to their constant models. After the constant real linear change of coordinates $x'=G^{1/2}x$, $y'=G^{1/2}y$, all conclusions of Theorem \ref{main} apply, with model lattice $G^{1/2}\Lambda$, model mass $v_G=\sqrt{\det G}\,v$ and $\delta=C/L$. Constants, including the required fixed core size and mass-gap threshold, can be chosen uniformly. In particular, for a competing cycle with physical mass at most $(2-\eta)a^n v_G$, the isolated portion has horizontal confinement of order $aL^{-1/(2n+2)}$ in physical scaled coordinates before regularity, and horizontal spread of order $a/L$ after identification with a leaf.
+\end{corollary}
+\begin{proof}
+Lift $g$ to the universal cover $B_L\times\R^n$. The bound on the metric persists on the lift, and the lift is Ricci-flat K\"ahler for the standard complex structure. At every point $z_0$ with $|\Rea z_0|\leq L/2$, a Euclidean complex ball of radius $L/4$ lies inside the lifted domain. In coordinates $z=z_0+(L/4)w$, multiply the pullback metric by $(L/4)^{-2}$. Its coefficient matrix is the original coefficient matrix evaluated at $z_0+(L/4)w$, so the ellipticity constants are unchanged. Apply the local estimates of Hein--Tosatti \cite[Proposition 2.1]{HT} on a unit ball and rescale back. This gives, for every integer $k\geq1$,
+\[
+ \sup_{C_{L/2}}|D^k g|\leq C_k(n,A)L^{-k}.
+\]
+No injectivity-radius bound on the physical metric is used; the Euclidean balls are on the covering domain. In particular the coefficients are within $O(L^{-1})$ of their values at a chosen point of the central slice on every fixed cylinder $C_{R_*}$. The constant in this last estimate is allowed to depend on the fixed $R_*$ and the lattice.
+
+A constant Hermitian metric in these coordinates has a real symmetric diagonal block $G$ and a real skew off-diagonal block. The skew block is determined (up to the convention for the sign of $J$) by the restriction of its K\"ahler form to the vertical real torus. For every pair of lattice generators $\lambda_i,\lambda_j$, the corresponding fundamental two-cycle of the central torus has zero actual symplectic period by $[\iota^*\omega_X]=0$. Its constant-model period differs from this by $O(L^{-1})$, using the estimate for the metric on the central slice. These cycles span $H_2(T;\R)$; hence the skew block is $O(L^{-1})$. This proves the asserted $C^5$ metric estimate for the symmetric product model and the corresponding estimate for the K\"ahler form. Ellipticity gives uniform positive-definite bounds for $G$.
+
+Normalize the volume form relative to $\Omega_G=\sqrt{\det G}\,\Omega_0$. Its coefficient is a nowhere-zero holomorphic function of modulus $1+O(L^{-1})$ on each fixed buffered cylinder. The harmonic-log-modulus and Cauchy argument of Corollary \ref{holomorphic} gives the $C^5$ estimate after multiplication by a constant unit complex number chosen from the torus period. In the coordinates $G^{1/2}(x,y)$ the new lattice varies in a compact family of flat tori. The constants of Theorem \ref{main} can be chosen uniformly over that family by the uniform injectivity-radius, volume and elliptic inverse bounds, and the subsequence argument for Allard regularity. Choose $R_*$ large enough that the transformed chart contains the required fixed cylinder and its buffer for every such $G$, and then take $L\gg R_*$. The mass bound is exactly that of the theorem in the new coordinates. Multiplication by $a$ gives the stated physical scales; linear changes by $G^{1/2}$ and its inverse have uniformly bounded norms.
+\end{proof}
+
+\begin{remark}[Independence of the competing phase]\label{phase}
+Even if $P$ is calibrated with respect to a different constant phase $\psi$, the isolation by mass still applies. The complex period of its nonzero isolated portion is $km$ for some integer $k$, in the chart normalized by $\theta$. On the other hand its calibration gives $\int_Q\Omega=e^{i(\psi-\theta)}\M_g(Q)$, by the equality case of the special Lagrangian calibration. Hence $\psi-\theta\in\pi\mathbb Z$. Reversing the orientation of $P$ if necessary reduces to Theorem \ref{main}. The support conclusion is independent of orientation. In particular intersecting certified leaves must have the same phase modulo $\pi$, even if this was not assumed.
+\end{remark}
+
+\section{Consequences for overlap and a moving exceptional set}
+\begin{theorem}[Canonical gluing on certified regular domains]\label{glue}
+On a normalized Calabi--Yau manifold $X$, consider any collection of charts satisfying Theorem \ref{main} with possibly different flat tori, scales, periods and chosen phases. In each chart keep its saturated open core $\iota(V)$, decreasing the smallness threshold if necessary so that $m<(2-\eta)v$. Then their union $\mathcal R$ admits a well-defined smooth special Lagrangian torus fibration onto a Hausdorff smooth $n$-manifold. The individual leaf sets agree wherever they meet; no matching of the chart homology classes, periods or phases is assumed in advance. The phase modulo $\pi$ is constant on each connected component of $\mathcal R$.
+\end{theorem}
+\begin{proof}
+Take any two retained leaves $F_1,F_2$ whose supports intersect. Each is entirely in the certified inner $B_2\times T$ region of its own chart. Let $\M(F_1)\leq\M(F_2)$. In the chart of $F_2$, the entire cycle $[F_1]$ has mass at most that of $[F_2]$, which is $a_2^n m_2<(2-\eta)a_2^n v_2$. Remark \ref{phase} and Theorem \ref{main}, at the point of intersection, therefore imply equality of the supports, and equality of the integration currents after consistent orientation. In particular their masses agree and their phases agree modulo $\pi$. This also covers intersections outside the intersection of the two chosen parameter domains as long as the intersecting leaves are retained: every retained leaf lies entirely inside its own certified region. Thus every core is saturated for the equivalence relation of belonging to the same leaf, and each chart fibration defines a local base chart on the leaf quotient. The transition maps are smooth by smooth local sections of the submersions. The quotient is Hausdorff: the map sending a point to the unoriented integration varifold of its leaf is continuous (locally this follows from smooth dependence on the parameter), constant on each leaf, and separates distinct leaves in the Hausdorff weak topology of varifolds. This avoids any orientation convention between charts. The quotient map is open because the core fibrations are submersions and each core is saturated. Since the open subset $\mathcal R\subset X$ is second countable, so is its quotient by the open map. This gives a smooth Hausdorff second-countable base and the stated fibration. The phase modulo $\pi$ is locally constant since it is constant on each core and agrees on overlaps.
+\end{proof}
+
+\begin{theorem}[Compactification in a fixed period sector]\label{closure}
+Suppose in addition that $X$ is compact. Fix a phase $\theta$ modulo $\pi$ and a positive mass $M$. Let $\mathcal R_M$ be the union of retained core domains with leaf mass $M$ and this phase modulo $\pi$. Orient all these leaves using the single calibration $\Rea(e^{-i\theta}\Omega_X)$ for a fixed representative of the phase. Let $\mathcal K_M$ be the closure, in the flat current topology on $X$, of their oriented integration currents. Then:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\mathcal K_M$ is compact and every member is a phase-$\theta$ calibrated integral cycle of mass $M$ with connected support.
+\item Its union of supports is exactly $\overline{\mathcal R_M}$.
+\item If a member has support meeting $\mathcal R_M$, it is exactly the regular integration current through that point. Thus every other member is supported entirely in $X\setminus\mathcal R_M$.
+\end{enumerate}
+These claims do not imply that the exceptional supports are pairwise disjoint.
+\end{theorem}
+\begin{proof}
+Compactness of integral currents with bounded mass and boundary mass on a fixed compact manifold gives subsequential flat convergence \cite{FF,Federer}. If $P_j$ are calibrated of mass $M$, evaluating the smooth closed calibration on the limit gives $P(\alpha_X)=M$. Lower semicontinuity and the comass bound give $M\leq\M(P)\leq M$, so the limit is calibrated and has no mass loss. In fact the mass measures converge weakly: test by $h\alpha_X$ for smooth functions $h$ and use calibration. Supports converge in the Hausdorff sense. Every support point of the limit must be approached by support points of the sequence, by weak convergence of the mass measures; conversely any support points staying a fixed distance from the limit support contradict the uniform local monotonicity lower bound on the fixed compact smooth manifold. This argument also proves continuity of the support map on the compact set of calibrated cycles of this mass. Hausdorff limits of connected compact sets are connected, giving (a).
+
+If $p_j\in\mathcal R_M$ tends to $p$, choose the leaf through $p_j$. A subsequence of its currents converges in $\mathcal K_M$, and the support convergence gives $p\in\supp P$. Conversely every point of any limit support is approached by points of the approximating leaves. This proves (b). If a limit cycle touches $\mathcal R_M$, apply Theorem \ref{main} in the corresponding chart; its mass equals that of the local leaf, so the equality case of \eqref{decomp} proves (c). If an exceptional limit touches a core of any phase with larger period, Remark \ref{phase} gives the matching phase up to orientation, and the same argument rules out the intersection, since the limit mass is smaller than the core leaf's mass. No assertion of disjointness between two exceptional supports follows from these facts.
+\end{proof}
+
+The result applies to moving regular or exceptional points in a degeneration in the following precise, conditional sense. Let $a_t$ denote the fibre scale in a chosen set of charts (in the usual diameter-normalized logarithmic torus coordinates it is proportional to $|\log|t||^{-1}$). Suppose the rescaled structures, over the full fixed cylinder $C_R$ centred at each moving point, have errors $\delta_t\to0$ and model metrics in a compact positive-definite family, and have the period conditions of Theorem \ref{main} (or satisfy the holomorphic $C^0$ version, Corollary \ref{holomorphic}). All the constants above can be made uniform: take a common lower injectivity bound, common local monotonicity constants, common upper bound for $v$, and use the compact family of flat tori for the Hodge and elliptic inverse bounds. The regularity argument also works along a convergent subsequence of the models. For mass bounds in the respective local units, the theorem then gives confinement in the scaled chart at physical horizontal scale $O(a_t\delta_t^{1/(2n+2)})$ before regularity and $O(a_t\delta_t)$ after identification. Distinct overlapping certified leaves cannot persist, regardless of the location of the centre or variations of the singular set. At fixed $t$, fixed-period singular limit cycles as in Theorem \ref{closure} cannot enter the corresponding certified cores. This does not give a uniform compactification as $t\to0$ of the singular cycles in varying ambient manifolds.
+
+\section{What is still missing, and attempted alternatives}
+\label{sec:limits}
+\paragraph{The missing across-wall estimate.}
+For example, in common complex logarithmic coordinates around a regular affine point, suppose $G$ is a smooth positive-definite limiting Hessian matrix and $a_t$ the fibre scale. If the normalized metric and holomorphic volume form have $C^5$ errors $E_t$ in the fibre-scaled coordinates on the whole collar and $a_t\sup|DG|\to0$ there (and the higher scaled derivatives also tend to zero), the rescaled structures are near the flat model with errors tending to zero, on all fixed-radius cylinders with their required buffer. The theorem then supplies compatibility without a second normal-graph estimate between separately obtained families. But the assertions $E_t\to0$ and existence of the common charts over a collar reaching both neighboring cells are exactly the new analytic inputs that have not been established. Estimates on each fixed compact subset of the open good locus do not supply them on moving collars; even a thin omitted collar may be many fibre diameters wide. In a varying chart one also needs control of the metric eigenvalues, all relevant phase and symplectic periods, and the embedded cylinder itself. For a genuine holomorphic cylinder, Corollary \ref{holomorphic} reduces the missing metric input to $C^0$ closeness in the fibre-scaled coordinates on the whole buffered cylinder. More strongly, Corollary \ref{expanding} shows that a common holomorphic chart of physical horizontal radius $\rho_t$, with $L_t=\rho_t/a_t\to\infty$, needs only a uniform two-sided bound for its fibre-rescaled metric. The error on the fixed central cylinder is $O(a_t/\rho_t)$ and the post-regularity physical horizontal spread is $O(a_t^2/\rho_t)$. This is a quantitative reduction of the moving-overlap problem, not a proof of uniform ellipticity or chart existence at a wall. It removes a separate need for higher-order convergence or a prescribed phase. The estimates in this note begin only once the existence of the cylinder and this metric control have been checked.
+
+One possible source of the comparability input is a mesoscopic potential estimate. In holomorphic log coordinates on the universal cover, with physical horizontal radius $2\rho_t$ and angular periods of order $a_t$, suppose that a local K\"ahler potential $\Phi_t$ admits a real affine-plus-quadratic approximation with uniformly positive complex Hessian $H_t$ and a uniform $C^0$ error $e_t=o(\rho_t^2)$; the quadratic comparison may be made on each lifted ball about the angular fibre. Suppose also that the complex Monge--Amp\`ere right-hand side on each ball after dilation by $\rho_t$ converges in a fixed H\"older norm to the constant $\det H_t$, uniformly over its centre on the angular fibre. The rescaled potential differs from its uniformly elliptic quadratic model by $o(1)$, and the small-perturbation interior estimate (as used by Li \cite{Li2022}) then supplies a uniform two-sided metric bound on a smaller mesoscopic cylinder. One can choose $\rho_t\gg a_t$ and $\rho_t\gg\sqrt{e_t}$ only if the required quadratic approximation and common chart are already available at that radius. In particular this use of a rescaled interior estimate does not establish transmission of the limiting convex potential across a wall. It identifies the missing estimate at a scale larger than the fibre scale, rather than requiring second derivatives at the fibre scale as input.
+
+\paragraph{Full measure does not imply factorization on omitted walls.}
+For illustration of the topological obstruction, on an analytic torus over a non-Archimedean field the open residue tube $|z_1-1|<1$ forces $|z_1|=1$. Hence the inverse image of the full-measure tropical locus with first coordinate nonzero misses that entire open tube. Continuity of a potential and factorization above a full-measure base locus alone cannot prove factorization there. This observation is not a counterexample to the Calabi--Yau Monge--Amp\`ere equation itself. A possible route using maximality or domination would require a valid semipositive competitor across the wall with suitable boundary control; local convexity on individual open cells does not construct such a global competitor. Vilsmeier's comparison theorem \cite{Vilsmeier} and the weak comparison theorem \cite{Li2026} do not justify dropping this step. Nor is the fact that the non-Archimedean measure has no wall mass a proof that a separately defined real Alexandrov measure has no wall mass.
+
+\paragraph{Measure-to-distance is too weak for fibre-scale coverage.}
+One can obtain a coarse bound without regularity: if a compact Ricci-flat $2n$-manifold has diameter $\leq D$ and an open set $U$ of relative volume $\geq1-\eps$, Bishop--Gromov comparison gives
+\[
+ \sup_{p\in X}\dist(p,U)\leq (D+1)\eps^{1/(2n)}.
+\]
+Indeed for $0<r<\dist(p,U)$ the metric ball of radius $r$ lies in the complement, whereas its volume relative to $X$ is at least $(r/(D+1))^{2n}$ by comparison with the radius-$D+1$ ball. Let $r$ increase to the distance. Uniform diameter bounds are known for the usual diameter-normalized maximal degenerations \cite{LT}. The metric SYZ conclusion alone provides no required rate $\eps=o(a_t^{2n})$ to make even this coarse bound smaller than a fibre scale. Moreover such a rate would still not prove the common torus chart or its curvature control. Thus a packing estimate in the ambient manifold is not a substitute for wall transmission.
+
+\paragraph{A singular partition does not follow from current compactness.}
+Theorem \ref{closure} removes the possibility that an exceptional fixed-period limit penetrates a certified regular core. It gives a closed family of connected calibrated supports covering the closure of that regular sector. It does not compare two different exceptional supports where neither has a multiplicity-one nearly flat cylinder. Shared phase and calibration alone do not give a maximum principle for intersections in arbitrary codimension. Nor need the regular region be dense at any fixed nonzero $t$. Elmi\'s recent preprint \cite{Elmi} studies a compact threefold with a singular Ricci-flat K\"ahler form and continuation involving chains rather than closed tori; such chains do not meet the closed-cycle hypothesis used here. That work does not supply the missing smooth-metric, arbitrary-family extension. Hence this is not a continuous global fibration, and no choice of the topology of a putative quotient can repair the missing pairwise-disjointness statement. One needs information on actual singular-fibre models and their deformation, or an alternative geometric construction of the quotient.
+
+\section{Attribution and priority limitations}
+
+The existence of the small regular foliation is standard (McLean \cite{McLean}, Zhang \cite{Zhang}, Li \cite{Li2022}); monotonicity, slicing, constancy and Allard regularity are classical geometric measure theory. Abouzaid--Imagi \cite{AI} prove exact flat-cylinder rigidity and results on nearby special Lagrangians with important topological/Floer hypotheses. Their results and discussion of failure under higher multiplicity are central comparisons, not claims of this note. Our independently developed deduction is the mass-packing isolation of an arbitrary competing global cycle, the projection-degree/BV first-moment estimate, and the ensuing overlap result without assuming graph proximity, with a fixed-mass support compactification. The $C^0$ lower-mass argument uses the classical isoperimetric inequality, and the holomorphic metric upgrades, including the inverse-length estimate on expanding cylinders, are deductions from standard higher-order estimates, not new complex Monge--Amp\`ere regularity theorems. The argument is an application of established tools in a particular configuration; related results may exist. The literature comparison is not a certification of novelty or priority, and we do not claim that these local results alone warrant publication or a prize submission. In particular, metric SYZ and the hyperk\"ahler case mentioned above remain attributed to their authors.
+
+\paragraph{Disclosure.} This note was generated with substantial assistance from ChatGPT in normal Chat: proof exploration, construction of arguments, adversarial checks, literature comparison, writing and typesetting. The two addresses on the title page are the requested contacts, not an assertion of verified human authorship or endorsement. The note has not undergone independent expert review; the main dependencies include classical Riemannian multiplicity-one Allard regularity and elliptic implicit-function theory. No submission or external posting has been made. No claim of a complete proof of strong SYZ is made.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{AI} M. Abouzaid and Y. Imagi, \emph{Nearby special Lagrangians}, Adv. Math. (2025), article 110604. \href{https://arxiv.org/abs/2112.10385}{arXiv:2112.10385}; \href{https://doi.org/10.1016/j.aim.2025.110604}{DOI}.
+\bibitem{Allard} W. K. Allard, On the first variation of a varifold, Ann. of Math. \textbf{95} (1972), 417--491.
+\bibitem{BL} H. Blum and Y. Liu, Valuative independence for Calabi--Yau varieties, \href{https://arxiv.org/abs/2604.27890v2}{arXiv:2604.27890v2}, 25 November 2026.
+\bibitem{Elmi} M. Elmi, On the SYZ mirror of a compact Calabi--Yau threefold, \href{https://arxiv.org/abs/2612.13084}{arXiv:2612.13084}, 8 December 2026.
+\bibitem{EM} P. Engel and M. Mauri, Hyperk\"ahler SYZ conjecture, \href{https://arxiv.org/abs/2610.12277v2}{arXiv:2610.12277v2}, 2 December 2026.
+\bibitem{Federer} H. Federer, \emph{Geometric Measure Theory}, Springer, 1969.
+\bibitem{FF} H. Federer and W. H. Fleming, Normal and integral currents, Ann. of Math. \textbf{72} (1960), 458--520.
+\bibitem{HL} R. Harvey and H. B. Lawson Jr., Calibrated geometries, Acta Math. \textbf{148} (1982), 47--157.
+\bibitem{HT} H.-J. Hein and V. Tosatti, Higher-order estimates for collapsing Calabi--Yau metrics, Camb. J. Math. \textbf{8} (2020), 683--773, Proposition 2.1. \href{https://arxiv.org/abs/1803.06697}{arXiv:1803.06697}.
+\bibitem{Joyce} D. Joyce, Singularities of special Lagrangian fibrations and the SYZ conjecture, Comm. Anal. Geom. \textbf{11} (2003), 859--907. \href{https://arxiv.org/abs/math/0011179}{arXiv:math/0011179}.
+\bibitem{Li2022} Y. Li, SYZ conjecture for Calabi--Yau hypersurfaces in the Fermat family, Acta Math. \textbf{229} (2022), 1--53. \href{https://arxiv.org/abs/1912.02360}{arXiv:1912.02360}.
+\bibitem{Li2026} Y. Li, Valuative independence and metric SYZ conjecture, \href{https://arxiv.org/abs/2605.00516}{arXiv:2605.00516}, 2026; in particular Theorems 1.4, 1.8 and Remark 4.4.
+\bibitem{LT} Y. Li and V. Tosatti, Diameter bounds for degenerating Calabi--Yau metrics, J. Differential Geom. \textbf{127} (2024), 603--614. \href{https://arxiv.org/abs/2006.13068}{arXiv:2006.13068}. 
+\bibitem{McLean} R. C. McLean, Deformations of calibrated submanifolds, Comm. Anal. Geom. \textbf{6} (1998), 705--747.
+\bibitem{NXY} J. Nicaise, C. Xu and T. Y. Yu, The non-archimedean SYZ fibration, Compos. Math. \textbf{155} (2019), 953--972. \href{https://arxiv.org/abs/1802.00287}{arXiv:1802.00287}.
+\bibitem{Simon} L. Simon, \emph{Lectures on Geometric Measure Theory}, Proceedings of the Centre for Mathematical Analysis, Australian National University, vol. 3, 1983.
+\bibitem{Vilsmeier} C. Vilsmeier, A comparison of the real and non-archimedean Monge--Amp\`ere operator, Math. Z. \textbf{297} (2021), 633--668.
+\bibitem{Zhang} Y. Zhang, Collapsing of Calabi--Yau manifolds and special Lagrangian submanifolds, \href{https://arxiv.org/abs/0911.1028}{arXiv:0911.1028}, 2009.
+\end{thebibliography}
+\end{document}
